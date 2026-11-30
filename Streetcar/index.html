@@ -10,6 +10,7 @@
         <link rel="stylesheet" href="../resources/fontawesome-all.min.css">
         <link rel="stylesheet" href="../resources/ol-layerswitcher.css">
         <link rel="stylesheet" href="../resources/qgis2web.css">
+        <!-- <link rel="stylesheet" href="./resources/zoom.css"> -->
 
     <link rel="stylesheet" href="../css/style.css" />
 
@@ -30,20 +31,25 @@
   </script>
             <title>Streetcars in 1935- The Crossroads of Charlotte</title>
     </head>
-        <header class="site-header">
-      <nav style="display: flex; align-items: center; width: 100%; box-sizing: border-box; padding: 0;">
-                <a href="../index.html"><img id="home-logo" src="../HNEP_Logo-removebg-preview.png" alt="HNEP-logo"></a>
+<header class="site-header">
+        <nav style="display: flex; align-items: center; width: 100%; box-sizing: border-box; padding: 0;">
+                   <a href="../index.html"><img id="home-logo" src="../HNEP_Logo-removebg-preview.png" alt="HNEP-logo"></a>
         <a href="../the-map/index.html" class="header-link">The Map</a>
-        <a href="../snapshotMaps/index.html" class="header-link">Snapshots</a>
-        <a href="../thestory.html" class="header-link">The Story</a>
+        <div class="dropdown">
+  <button class="header-link dropbtn">Articles</button>
+  <div class="dropdown-content">
+      <a href="../Streetcar/index.html" class="">Streetcars</a>   
+      <a href="../trade-tyron/index.html" class="">Trade and Tyron</a>    
+      <a href="../thestory.html">The Story</a>
+  </div>
         <a href="../Sources.html" class="header-link">Sources</a>
 
-      </nav>
+        </nav>
     </header>
     <body>
       <div>
         <h2 class="title-header">  Streetcars in Charlotte</h2>    <h3 class="pop-header">Did you know? We had 35 miles of streetcar track in the early 1900s!</h3></div>
-          <p class="description">
+        <p class="description">
               
           As Charlotte grew in the 1880s-1920s, a greater demand for transportation rang out. Most people wouldeither walk or ride a horse, wagon, or if well-off a carriage. Cars were not available or preferred by the public until the 1920s, so Streetcars began to be laid. 
           The first streetcar company, Charlotte Street Railway company began service with horse/mule drawn trolleys in 1887 on Trade and Tryon streets outward to the railroad stations. <br>
@@ -93,14 +99,16 @@
             </ol>
               There are a myriad of other various sources from which I pulled the information for this and the rest of the site, some of which are listed on the <a href="Sources.html">Sources Page</a>, but know that I don't intend any inaccuracy or plagarization.
         </section>
-        <script src="../resources/qgis2web_expressions.js"></script>
-        <script src="../resources/functions.js"></script>
-        <script src="../resources/ol.js"></script>
-        <script src="../resources/ol-layerswitcher.js"></script>
-        <script src="layers/streetcardisp.js"></script><script src="layers/streetcarstreets.js"></script>
-        <script src="styles/streetcardisp_style.js"></script><script src="styles/streetcarstreets_style.js"></script>
-        <script src="layers/layers.js" type="text/javascript"></script> 
-        <script src="../resources/Autolinker.min.js"></script>
-        <script src="resources//qgis2web.js"></script>
+      </div>
+      <script src="../resources/qgis2web_expressions.js"></script>
+      <script src="../resources/functions.js"></script>
+      <script src="../resources/ol.js"></script>
+      <script src="../resources/ol-layerswitcher.js"></script>
+      <script src="layers/streetcardisp.js"></script><script src="layers/streetcarstreets.js"></script>
+      <script src="styles/streetcardisp_style.js"></script><script src="styles/streetcarstreets_style.js"></script>
+      <script src="layers/layers.js" type="text/javascript"></script> 
+      <script src="../resources/Autolinker.min.js"></script>
+      <script src="resources//qgis2web.js"></script>
+      <!-- <script src="./resources/zoom.js"></script> -->
     </body>
 </html>
