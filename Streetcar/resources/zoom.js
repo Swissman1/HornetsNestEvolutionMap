@@ -1,39 +1,37 @@
 document.addEventListener('DOMContentLoaded', () => {
   const zoomImages = document.querySelectorAll('img.zoomable-map');
+  if (!zoomImages.length) return;
+
+  const overlay = document.createElement('div');
+  overlay.className = 'zoom-center-preview';
+  const previewImg = document.createElement('img');
+  overlay.appendChild(previewImg);
+  document.body.appendChild(overlay);
 
   zoomImages.forEach((img) => {
-    const zoomLevel = parseFloat(img.dataset.zoom) || 2.5;
+    img.style.width = img.dataset.width || '30%';
+    const panZoom = parseFloat(img.dataset.zoom) || 2;
 
-    const wrapper = document.createElement('div');
-    wrapper.className = 'zoom-placeholder';
-    img.parentNode.insertBefore(wrapper, img);
-    wrapper.appendChild(img);
-
-    const syncWrapperHeight = () => {
-      wrapper.style.height = `${img.offsetHeight}px`;
-    };
-
-    if (img.complete) {
-      syncWrapperHeight();
-    } else {
-      img.addEventListener('load', syncWrapperHeight);
-    }
-    window.addEventListener('resize', syncWrapperHeight);
+    img.addEventListener('mouseenter', () => {
+      previewImg.src = img.currentSrc || img.src;
+      previewImg.alt = img.alt || '';
+      previewImg.style.maxWidth = img.dataset.zoomWidth || '80vw';
+      previewImg.style.maxHeight = img.dataset.zoomHeight || '85vh';
+      overlay.classList.add('is-visible');
+    });
 
     img.addEventListener('mousemove', (e) => {
-      const rect = wrapper.getBoundingClientRect();
+      const rect = img.getBoundingClientRect();
       const xPercent = ((e.clientX - rect.left) / rect.width) * 100;
       const yPercent = ((e.clientY - rect.top) / rect.height) * 100;
 
-      img.classList.add('is-zoomed');
-      img.style.transformOrigin = `${xPercent}% ${yPercent}%`;
-      img.style.transform = `scale(${zoomLevel})`;
+      previewImg.style.transformOrigin = `${xPercent}% ${yPercent}%`;
+      previewImg.style.transform = `scale(${panZoom})`;
     });
 
     img.addEventListener('mouseleave', () => {
-      img.classList.remove('is-zoomed');
-      img.style.transformOrigin = 'center center';
-      img.style.transform = 'scale(1)';
+      overlay.classList.remove('is-visible');
+      previewImg.style.transform = 'scale(1)';
     });
   });
 });

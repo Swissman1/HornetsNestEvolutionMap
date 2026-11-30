@@ -1,29 +1,36 @@
-.zoom-placeholder {
-  position: relative;
+img.zoomable-map {
   display: inline-block;
-  width: 30%;
-  vertical-align: top;
-}
-
-.zoom-placeholder img.zoomable-map {
-  display: block;
-  width: 95%;
   height: auto;
   cursor: zoom-in;
-  position: relative;
-  z-index: 1;
-  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
+}
+
+.zoom-center-preview {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  z-index: 2000;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.18s ease-out, transform 0.18s ease-out;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  border: 2px solid #5a4a3e;
+  background-color: #ffffff;
+  line-height: 0;
+}
+
+.zoom-center-preview.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  width: 85%;
+  height: 75%;
+}
+
+.zoom-center-preview img {
+  display: block;
+  width: auto;
+  height: auto;
+  transition: transform 0.08s ease-out;
   will-change: transform;
-}
-
-.zoom-placeholder img.zoomable-map.is-zoomed {
-  z-index: 1000;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  border: 1px solid #5a4a3e;
-}
-
-@media (max-width: 1080px) {
-  .zoom-placeholder {
-    width: 60%;
-  }
 }
