@@ -1,20 +1,4 @@
-.description {
-  font-size: 1em;
-  line-height: 1.65;
-  font-family: 'Lato', sans-serif;
-}
 
-.title-header {
-  margin-top: 0.25em;
-  margin-bottom: 0.25em;
-}
-
-.pop-header {
-  margin-top: 0.25em;
-  font-size: clamp(1rem, 1.6vw, 1.2rem);
-}
-
-/* Fluid Map Container */
 #map {
   width: 100%;
   height: clamp(340px, 60dvh, 650px);
@@ -22,27 +6,6 @@
   border: 1px solid var(--border-tan);
   border-radius: 3px;
   position: relative;
-}
-
-
-
-.ol-control {
-  background-color: rgba(255, 255, 255, 0.4) !important;
-  padding: 2px !important;
-}
-
-.ol-control > * {
-  background-color: #f8f8f8 !important;
-  color: #444444 !important;
-  border-radius: 0;
-  /* Larger touch targets for mobile fingers */
-  min-width: 32px;
-  min-height: 32px;
-}
-
-.ol-control > *:focus,
-.ol-control > *:hover {
-  background-color: rgba(248, 248, 248, 0.7) !important;
 }
 
 #Duke-Bus-Map {

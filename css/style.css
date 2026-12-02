@@ -149,10 +149,10 @@ main {
 .site-footer {
   text-align: center;
   margin-top: 30px;
-  padding: clamp(12px, 2.5vw, 24px);
+  padding: clamp(10px, 2.1vw, 30px);
   font-size: 0.9rem;
   color: var(--primary-header-color);
-  border-top: 1px solid var(--border-tan);
+  border-top: clamp(0.8px,2.2px,4px) solid var(--border-tan);
 }
 
 .support-section {
@@ -160,8 +160,8 @@ main {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
-  max-width: 1100px;
+  gap: clamp(5px,20px,30px);
+  width: clamp(180px,85vw,1920px);
   margin: 0 auto 24px auto;
   background-color: #ffffff;
   padding: clamp(16px, 3vw, 30px);
