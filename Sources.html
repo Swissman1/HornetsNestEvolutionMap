@@ -12,6 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@400;700&display=swap"
       rel="stylesheet"
     />
+       <script src="scripts/common-components.js" defer></script>
     <style>
       .site-header nav {
         display: flex;
@@ -24,22 +25,7 @@
     </style>
   </head>
   <body>
-    <header class="site-header">
-       <nav style="display: flex; align-items: center; width: 100%; box-sizing: border-box; padding: 0;">
-        <a href="../index.html"><img id="home-logo" src="./HNEP_Logo-removebg-preview.png" alt="HNEP-logo"></a>
-        <a href="./the-map/index.html" class="header-link">The Map</a>
-        <div class="dropdown">
-  <button class="header-link dropbtn">Articles</button>
-  <div class="dropdown-content">
-      <a href="../Streetcar/index.html" class="">Streetcars</a>   
-      <a href="../trade-tyron/index.html" class="">Trade and Tyron</a>    
-      <a href="../thestory.html">The Story</a>
-  </div>
-        <a href="../snapshotMaps/index.html" class="header-link">Snapshots</a>
-        <a href="../Sources.html" class="header-link">Sources</a>
-        
-      </nav>
-    </header>
+<site-header></site-header>
     <main class="content-wrapper main-container">
       <h2>Sources and interesting links</h2>
       <p>The data compiled on the map is pulled from a large variety of places, and the author has found a lot of fun rabbit holes along the way. <br>If you enjoyed the map, the below are an interesting set of resources to learn more</p>
