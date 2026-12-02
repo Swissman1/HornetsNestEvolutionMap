@@ -56,7 +56,7 @@ figure {
 
 #Duke-Bus-Map {
   /* Scales smoothly: 100% on phones, ~320px-420px on desktop */
-  width: clamp(280px, 35%, 440px);
+  width: clamp(280px, 100%, 440px);
   max-width: 100%;
   height: auto;
   display: block;
