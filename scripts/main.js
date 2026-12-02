@@ -86,31 +86,8 @@ function deleteCookie(name) {
 
 document.addEventListener('DOMContentLoaded', function() {
     
-  const noShowOpenerCookie = getCookie('Opener')
   initLegend(roadColorStops,'road-color-ramp', 'road-legend-labels',1760,2026);
-  initLegend(estimatedOldColors, 'paths-color-ramp','paths-legend-labels', 1700,1905)
-  //addHamburger();
-  const toggleOpenerButton = document.getElementById('toggle-opener');
-  const openerSection = document.getElementById('opener');
-  const openerContent = document.getElementById('opener-content');
-  if(noShowOpenerCookie){
-    openerSection.classList.add('collapsed')
-    toggleOpenerButton.textContent = 'Show Info'
-  } 
-
-    toggleOpenerButton.addEventListener('click', function() {
-        openerSection.classList.toggle('collapsed');
-        if (openerSection.classList.contains('collapsed')) {
-            toggleOpenerButton.textContent = 'Show Info';
-            setCookie('Opener',true,365)
-        } else {
-            toggleOpenerButton.textContent = 'Hide Info';
-        }
-    });
-
-    // Optional: Start with the opener collapsed
-    // openerSection.classList.add('collapsed');
-    // toggleOpenerButton.textContent = 'Show Info';
+  initLegend(estimatedOldColors, 'paths-color-ramp','paths-legend-labels', 1700,1905);
 });
 
 

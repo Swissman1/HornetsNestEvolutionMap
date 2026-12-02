@@ -24,11 +24,7 @@
   position: relative;
 }
 
-/* Prevent OpenLayers popup from exceeding screen width on mobile */
-.ol-popup {
-  max-width: min(300px, 80vw) !important;
-  font-size: 0.9rem;
-}
+
 
 .ol-control {
   background-color: rgba(255, 255, 255, 0.4) !important;
@@ -49,32 +45,10 @@
   background-color: rgba(248, 248, 248, 0.7) !important;
 }
 
-/* Fluid Figure & Bus Map Image */
-figure {
-  margin: 24px 0;
-}
-
 #Duke-Bus-Map {
   /* Scales smoothly: 100% on phones, ~320px-420px on desktop */
-  width: clamp(280px, 100%, 440px);
+  width: clamp(100px, 50%, 900px);
   max-width: 100%;
   height: auto;
-  display: block;
-}
-
-figcaption {
-  font-size: 0.9em;
-  color: #555;
-  margin-top: 6px;
-}
-
-/* Ensure long source URLs wrap cleanly on narrow screens */
-#sources ol {
-  padding-left: 1.25em;
-}
-
-#sources li {
-  margin-bottom: 0.5em;
-  overflow-wrap: break-word;
-  word-break: break-word;
+  display: inline;
 }

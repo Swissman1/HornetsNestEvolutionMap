@@ -42,8 +42,6 @@ a:focus {
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Merriweather', serif;
   color: var(--heading-brown);
-  margin-top: 1.4em;
-  margin-bottom: 0.5em;
   line-height: 1.25;
 }
 
@@ -57,8 +55,8 @@ h1 {
 h2 {
   font-size: clamp(1.3rem, 2.5vw, 1.8rem);
   border-bottom: 2px solid var(--border-tan);
-  padding-bottom: 0.25em;
-  margin-bottom: 0.8em;
+  padding-bottom: clamp(5px, 0.25vh,25px);
+  margin-bottom: clamp(5,0.8vh,20px);
 }
 
 h3 {
@@ -141,11 +139,10 @@ p {
   display: block;
 }
 
-/* Fluid Article Container */
-.article-body {
-  width: clamp(200px, 90%,1920px);
+main {
+  width: clamp(250px, 100%,1920px);
   margin: 0 auto;
-  padding: clamp(14px, 3vw, 32px) clamp(14px, 4vw, 40px);
+  padding: clamp(5px, 0.5vh, 32px) clamp(5px, 4vw, 40px);
 }
 
 /* Responsive Footer & Support Box */
@@ -185,4 +182,21 @@ p {
   justify-content: center;
   align-items: center;
   flex: 0 1 auto;
+}
+
+/* Ensure long source URLs wrap cleanly on narrow screens */
+#sources ol {
+  padding-left: 1.25em;
+}
+
+#sources li {
+  margin-bottom: 0.5em;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Prevent OpenLayers popup from exceeding screen width on mobile */
+.ol-popup {
+  max-width: min(300px, 80vw) !important;
+  font-size: clamp(0.4rem, 0.9rem,1.2rem);
 }

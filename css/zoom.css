@@ -3,6 +3,10 @@ img.zoomable-map {
   height: auto;
   cursor: zoom-in;
 }
+figcaption{
+  display: inline-block;
+  font-size: clamp(11.5px, 1.05vw + 9px, 15px);
+}
 
 .zoom-center-preview {
   position: fixed;
@@ -16,7 +20,7 @@ img.zoomable-map {
   transition: opacity 0.18s ease-out, transform 0.18s ease-out;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
   border: 2px solid #5a4a3e;
-  background-color: #ffffff;
+  background-color: #7e7e7e;
   line-height: 0;
 }
 
