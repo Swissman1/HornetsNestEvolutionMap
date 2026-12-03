@@ -7,10 +7,10 @@ main.main-container {
   padding: 6px clamp(6px, 2vw, 24px);
 }
 
-/* Compact slider: rely on handle tooltips and hide the redundant text readout */
 #year-slider {
   width: 92%;
-  margin: 26px auto 24px; /* Top room for handle tooltips, bottom room for pips */
+  /* Fluidly scales between 14px on short mobile screens and 28px on desktop */
+  margin: clamp(0.5vh, calc(2.72vh - 12.77px), 2vh) auto clamp(18px, 3.2vh, 26px);
   flex-shrink: 0;
 }
 
