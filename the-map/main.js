@@ -84,14 +84,17 @@ function deleteCookie(name) {
   document.cookie = `${encodeURIComponent(name)}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-    
-  initLegend(roadColorStops,'road-color-ramp', 'road-legend-labels',1760,2026);
-  initLegend(estimatedOldColors, 'paths-color-ramp','paths-legend-labels', 1700,1905);
-});
 
+function renderLegends() {
+  initLegend(roadColorStops, 'road-color-ramp', 'road-legend-labels', 1760, 2026);
+  initLegend(estimatedOldColors, 'paths-color-ramp', 'paths-legend-labels', 1700, 1905);
+}
 
-
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderLegends);
+} else {
+  renderLegends();
+}
 function initLegend(colorStops,colorRampId, legendId,minYear, maxYear) {
   const colorRampEl = document.getElementById(colorRampId);
   const labelsEl = document.getElementById(legendId);
