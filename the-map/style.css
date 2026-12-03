@@ -24,7 +24,7 @@ main.main-container > p {
   min-height: 260px;
   display: flex;
   justify-content: center;
-  margin-bottom: 6px;
+  margin-bottom: 0px;
 }
 
 #map {
@@ -33,13 +33,15 @@ main.main-container > p {
   margin: 0;
   padding: 0;
 }
-
+.noUi-tooltip {
+    padding: 3px;
+}
 /* Side-by-side 2-column legend cuts vertical height in half */
 .map-legend {
   flex-shrink: 0;
   width: 100%;
   margin: 0 auto;
-  padding: 6px 10px;
+  padding: clamp(2px,6px, 8px) 10px;
   background: #fff;
   border: 1px solid var(--border-tan, #d3c8b4);
   border-radius: 4px;
