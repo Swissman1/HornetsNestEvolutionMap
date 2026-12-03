@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.appendChild(overlay);
 
   zoomImages.forEach((img) => {
-    img.style.width = img.dataset.width || '30%';
+
     const panZoom = parseFloat(img.dataset.zoom) || 2;
 
     img.addEventListener('mouseenter', () => {

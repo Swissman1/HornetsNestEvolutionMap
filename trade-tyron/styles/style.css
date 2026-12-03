@@ -1,7 +1,7 @@
 
 #map {
-  width: clamp(180px,800px,1950px);
-  height: clamp(180px,800px,1800px);
+  width: clamp(180px,90vw,1950px);
+  height: clamp(180px,75vh,1800px);
   align-content: center;
   padding-left: 1%;
   padding-top: 0%;
@@ -11,8 +11,7 @@
 #nations{
   padding: clamp(5px,10px,20px);
   display: inline;
-  width: clamp(150px, 30%, 1000px);
-  height: clamp(400px, 60%, 1500px);
+  width: clamp(150px, 60vw + 40px, 1500px);
   border: 3px #000000;
   border-top: 3px;
 }
