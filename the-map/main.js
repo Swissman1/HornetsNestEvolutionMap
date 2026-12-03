@@ -95,11 +95,16 @@ if (document.readyState === 'loading') {
 } else {
   renderLegends();
 }
-function initLegend(colorStops,colorRampId, legendId,minYear, maxYear) {
+
+// Re-evaluate label density on orientation change / resize
+window.addEventListener('resize', renderLegends);
+
+function initLegend(colorStops, colorRampId, legendId, minYear, maxYear) {
   const colorRampEl = document.getElementById(colorRampId);
   const labelsEl = document.getElementById(legendId);
+  if (!colorRampEl || !labelsEl) return;
 
-  // Build linear-gradient string
+  // Build linear-gradient string (always uses all color stops)
   const gradientStops = colorStops.map(stop => {
     const [r, g, b] = stop.color;
     const pct = (stop.yearRatio * 100).toFixed(1);
@@ -108,15 +113,21 @@ function initLegend(colorStops,colorRampId, legendId,minYear, maxYear) {
 
   colorRampEl.style.background = `linear-gradient(to right, ${gradientStops.join(', ')})`;
 
-  // Render labels for each stop
+  // Drop every other interior label if the ramp is narrower than 280px and has > 4 stops
+  const isCompact = colorRampEl.offsetWidth < 280 && colorStops.length > 4;
+
   labelsEl.innerHTML = '';
   colorStops.forEach((stop, index) => {
+    const isEndpoint = index === 0 || index === colorStops.length - 1;
+    if (isCompact && !isEndpoint && index % 2 !== 0) {
+      return;
+    }
+
     const year = Math.round(minYear + stop.yearRatio * (maxYear - minYear));
     const label = document.createElement('span');
     label.className = 'legend-label';
     label.innerText = year;
 
-    // Adjust alignment for endpoints so text stays bounded nicely
     const leftPct = stop.yearRatio * 100;
     if (index === 0) {
       label.style.left = '0%';
