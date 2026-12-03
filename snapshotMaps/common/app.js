@@ -53,7 +53,8 @@ async function initEra() {
     await loadScript(`./layers/${activeYear}/Roads.js`);
     await loadScript(`./layers/${activeYear}/MissingRoads.js`);
     await loadScript('common/layers.js');
-    await loadScript('common/resources/qgis2web.js');
+    await loadScript('../resources/common-map.js');
+    await loadScript('map-config.js');
 }
 
 initEra().catch(err => console.error('Map initialization error:', err));

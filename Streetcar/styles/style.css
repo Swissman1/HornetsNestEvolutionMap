@@ -1,7 +1,7 @@
 
 #map {
-  width: 100%;
-  height: clamp(340px, 60dvh, 650px);
+  width: clamp(240px,70vw,1920px);
+  height: clamp(240px, 70vh, 1920px);
   margin: 20px 0;
   border: 1px solid var(--border-tan);
   border-radius: 3px;
