@@ -10,8 +10,7 @@
 
 #Duke-Bus-Map {
   /* Scales smoothly: 100% on phones, ~320px-420px on desktop */
-  width: clamp(100px, 50%, 900px);
-  max-width: 100%;
+  width: clamp(10vw, 90%, 95vw);
   height: auto;
   display: inline;
 }

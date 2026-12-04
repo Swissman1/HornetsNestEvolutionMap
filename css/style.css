@@ -65,6 +65,7 @@ h3 {
 
 p {
   margin-bottom: 1em;
+  font-size: 15px;
 }
 
 /* Responsive Header & Nav */
@@ -109,7 +110,9 @@ p {
 .header-link:hover {
   text-decoration: underline;
 }
+img{
 
+}
 .dropdown {
   position: relative;
 }
@@ -144,6 +147,8 @@ p {
 
 main {
   width: clamp(250px, 100%,1920px);
+  
+  align-items: center;
   margin: 0 auto;
   padding: clamp(5px, 0.5vh, 32px) clamp(5px, 4vw, 40px);
 }
