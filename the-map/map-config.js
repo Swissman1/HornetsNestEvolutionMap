@@ -16,3 +16,7 @@ const map = initQgisMap({
       }
     }
   });
+
+  map.addControl(new ol.control.FullScreen({
+  tipLabel: 'Toggle full-screen'
+}));

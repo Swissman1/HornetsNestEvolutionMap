@@ -106,6 +106,26 @@ class SiteFooter extends HTMLElement {
   }
 }
 
+class SiteBoiler extends HTMLElement{
+  connectedCallback(){
+    this.innerHTML=    ` <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+    <meta name="description" content="Revealing the hidden history and knowledge of Charlotte and Mecklenburg North Carolina through its roads and rail. History in plain sight."/>
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="${ROOT}resources/ol.css">
+    <link rel="stylesheet" href="${ROOT}resources/fontawesome-all.min.css">
+    <link rel="stylesheet" href="${ROOT}resources/ol-layerswitcher.css">
+    <link rel="stylesheet" href="${ROOT}resources/qgis2web.css">
+    <link rel="stylesheet" href="${ROOT}css/zoom.css">
+    <link rel="stylesheet" href="${ROOT}css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="style.css"/>`
+  }
+}
 
+customElements.define('site-boiler',SiteBoiler);
 customElements.define('site-header', SiteHeader);
 customElements.define('site-footer',SiteFooter);

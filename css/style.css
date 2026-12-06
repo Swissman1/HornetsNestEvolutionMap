@@ -62,7 +62,15 @@ h2 {
 h3 {
   font-size: clamp(1.05rem, 1.8vw, 1.3rem);
 }
-
+#map:fullscreen,
+#map:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border: none !important;
+}
 p {
   margin-bottom: 1em;
   font-size: 15px;

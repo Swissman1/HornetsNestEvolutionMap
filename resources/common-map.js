@@ -57,7 +57,9 @@ function initQgisMap(userConfig = {}) {
             maxZoom: config.maxZoom
         })
     });
-
+    map.addControl(new ol.control.FullScreen({
+    tipLabel: 'Toggle full-screen'
+    }));
     if (!resolvedCenter && resolvedInitialExtent) {
         map.getView().fit(resolvedInitialExtent, map.getSize());
     }

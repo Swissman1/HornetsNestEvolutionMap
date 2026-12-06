@@ -1,21 +1,5 @@
 // Aggregates
 
-// Color
-
-// Conditionals
-
-// Conversions
-
-// Custom
-
-// Date and Time
-
-// Fields and Values
-
-// Fuzzy Matching
-
-// General
-
 // Geometry
 function fnc_azimuth(values, context) {
     return false;

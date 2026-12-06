@@ -226,8 +226,8 @@ td video {
     float: left;
     top: unset;
     left: unset;
-    margin-top: 8px;
-    margin-left: 8px;
+    margin-top: clamp(2px,0.4vh + 2px,8px);
+    margin-left: clamp(2px,0.4vw + 2px,8px);
 }
 
 

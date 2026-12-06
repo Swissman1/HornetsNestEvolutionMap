@@ -21,6 +21,7 @@ main.main-container > p {
 /* Map gets all remaining space */
 #map-container {
   flex: 1 1 auto;
+  width: 100%;
   min-height: 260px;
   display: flex;
   justify-content: center;
