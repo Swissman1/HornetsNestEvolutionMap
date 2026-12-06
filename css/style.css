@@ -75,6 +75,9 @@ p {
   margin-bottom: 1em;
   font-size: 15px;
 }
+figcaption{
+  font-size: clamp(7px,14px,20px)
+}
 
 /* Responsive Header & Nav */
 .site-header {
@@ -223,3 +226,17 @@ main {
             background-color: rgba(255,255,255,.4) !important;
             padding: 2px !important;
         }
+  .wip-banner {
+  background-color: #fdf3d7;
+  border-bottom: 2px solid #d4a843;
+  color: var(--heading-brown);
+  text-align: center;
+  padding: clamp(8px, 1.5vw, 12px) clamp(12px, 3vw, 24px);
+}
+
+.wip-banner h3 {
+  margin: 0;
+  font-size: clamp(0.7rem, 1.4vw, 1.0rem);
+  font-weight: 700;
+  line-height: 1.4;
+}

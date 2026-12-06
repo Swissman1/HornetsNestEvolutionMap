@@ -14,6 +14,7 @@ class SiteHeader extends HTMLElement {
           <div class="dropdown">
             <button class="header-link dropbtn">Articles</button>
             <div class="dropdown-content">
+              <a href="${ROOT}lakewood/index.html">Lakewood Amusement park</a>
               <a href="${ROOT}Streetcar/index.html">Streetcars</a>
               <a href="${ROOT}trade-tyron/index.html">Trade and Tyron</a>
               <a href="${ROOT}thestory.html">The Story</a>
@@ -125,7 +126,58 @@ class SiteBoiler extends HTMLElement{
     <link rel="stylesheet" href="style.css"/>`
   }
 }
+class WipBanner extends HTMLElement {
+  connectedCallback() {
+    this.innerHTML = `
+      <div class="wip-banner" role="status">
+        <h3>Pardon our Dust: This article is still under development. You may find some trail-offs and issues. But it's here to view, and you're getting the inside track! </h3>
+      </div>
+    `;
+  }
+}
 
+customElements.define('wip-banner', WipBanner);
+
+function loadScriptsInOrder(urls) {
+  return urls.reduce((chain, src) => {
+    return chain.then(() => new Promise((resolve, reject) => {
+      if (document.querySelector(`script[src="${src}"]`)) {
+        resolve();
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error(`Failed to load script: ${src}`));
+      document.body.appendChild(script);
+    }));
+  }, Promise.resolve());
+}
+
+class MapScripts extends HTMLElement {
+  connectedCallback() {
+    // Prevent double-execution if moved in DOM
+    if (this.dataset.loaded) return;
+    this.dataset.loaded = 'true';
+
+    // Allows overriding via <map-scripts config="custom/path.js">, defaults to local resources/map-config.js
+    const localConfig = this.getAttribute('config') || 'resources/map-config.js';
+
+    const scripts = [
+      `${ROOT}resources/qgis2web_expressions.js`,
+      `${ROOT}resources/functions.js`,
+      `${ROOT}resources/ol.js`,
+      `${ROOT}resources/ol-layerswitcher.js`,
+      `${ROOT}resources/Autolinker.min.js`,
+      `${ROOT}resources/common-map.js`,
+      localConfig
+    ];
+
+    window.mapScriptsReady = loadScriptsInOrder(scripts);
+  }
+}
+
+customElements.define('map-scripts', MapScripts);
 customElements.define('site-boiler',SiteBoiler);
 customElements.define('site-header', SiteHeader);
 customElements.define('site-footer',SiteFooter);
