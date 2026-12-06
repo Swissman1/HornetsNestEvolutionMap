@@ -1,0 +1,27 @@
+
+#map {
+  width: clamp(180px,90vw,1950px);
+  height: clamp(180px,75vh,1800px);
+  align-content: center;
+  padding-left: 1%;
+  padding-top: 0%;
+  margin: 0;
+}
+
+#nations{
+  padding: clamp(5px,10px,20px);
+  display: inline;
+  width: clamp(150px, 60vw + 40px, 1500px);
+  border: 3px #000000;
+  border-top: 3px;
+}
+.map-and-description {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+
+
+

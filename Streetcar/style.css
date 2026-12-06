@@ -1,0 +1,16 @@
+
+#map {
+  width: clamp(240px,70vw,1920px);
+  height: clamp(240px, 70vh, 1920px);
+  margin: 20px 0;
+  border: 1px solid var(--border-tan);
+  border-radius: 3px;
+  position: relative;
+}
+
+#Duke-Bus-Map {
+  /* Scales smoothly: 100% on phones, ~320px-420px on desktop */
+  width: clamp(10vw, 90%, 95vw);
+  height: auto;
+  display: inline;
+}

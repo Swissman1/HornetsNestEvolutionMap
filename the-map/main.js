@@ -84,42 +84,27 @@ function deleteCookie(name) {
   document.cookie = `${encodeURIComponent(name)}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-    
-  const noShowOpenerCookie = getCookie('Opener')
-  initLegend(roadColorStops,'road-color-ramp', 'road-legend-labels',1760,2026);
-  initLegend(estimatedOldColors, 'paths-color-ramp','paths-legend-labels', 1700,1905)
-  //addHamburger();
-  const toggleOpenerButton = document.getElementById('toggle-opener');
-  const openerSection = document.getElementById('opener');
-  const openerContent = document.getElementById('opener-content');
-  if(noShowOpenerCookie){
-    openerSection.classList.add('collapsed')
-    toggleOpenerButton.textContent = 'Show Info'
-  } 
 
-    toggleOpenerButton.addEventListener('click', function() {
-        openerSection.classList.toggle('collapsed');
-        if (openerSection.classList.contains('collapsed')) {
-            toggleOpenerButton.textContent = 'Show Info';
-            setCookie('Opener',true,365)
-        } else {
-            toggleOpenerButton.textContent = 'Hide Info';
-        }
-    });
+function renderLegends() {
+  initLegend(roadColorStops, 'road-color-ramp', 'road-legend-labels', 1760, 2026);
+  initLegend(estimatedOldColors, 'paths-color-ramp', 'paths-legend-labels', 1700, 1905);
+}
 
-    // Optional: Start with the opener collapsed
-    // openerSection.classList.add('collapsed');
-    // toggleOpenerButton.textContent = 'Show Info';
-});
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderLegends);
+} else {
+  renderLegends();
+}
 
+// Re-evaluate label density on orientation change / resize
+window.addEventListener('resize', renderLegends);
 
-
-function initLegend(colorStops,colorRampId, legendId,minYear, maxYear) {
+function initLegend(colorStops, colorRampId, legendId, minYear, maxYear) {
   const colorRampEl = document.getElementById(colorRampId);
   const labelsEl = document.getElementById(legendId);
+  if (!colorRampEl || !labelsEl) return;
 
-  // Build linear-gradient string
+  // Build linear-gradient string (always uses all color stops)
   const gradientStops = colorStops.map(stop => {
     const [r, g, b] = stop.color;
     const pct = (stop.yearRatio * 100).toFixed(1);
@@ -128,15 +113,21 @@ function initLegend(colorStops,colorRampId, legendId,minYear, maxYear) {
 
   colorRampEl.style.background = `linear-gradient(to right, ${gradientStops.join(', ')})`;
 
-  // Render labels for each stop
+  // Drop every other interior label if the ramp is narrower than 280px and has > 4 stops
+  const isCompact = colorRampEl.offsetWidth < 280 && colorStops.length > 4;
+
   labelsEl.innerHTML = '';
   colorStops.forEach((stop, index) => {
+    const isEndpoint = index === 0 || index === colorStops.length - 1;
+    if (isCompact && !isEndpoint && index % 2 !== 0) {
+      return;
+    }
+
     const year = Math.round(minYear + stop.yearRatio * (maxYear - minYear));
     const label = document.createElement('span');
     label.className = 'legend-label';
     label.innerText = year;
 
-    // Adjust alignment for endpoints so text stays bounded nicely
     const leftPct = stop.yearRatio * 100;
     if (index === 0) {
       label.style.left = '0%';

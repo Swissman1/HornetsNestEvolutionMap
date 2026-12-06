@@ -1,16 +1,5 @@
 @charset "UTF-8";
-/*
- |  tail.datetime - The vanilla way to select dates and times!
- |  @file       ./less/tail.datetime-harx-light.less
- |  @author     SamBrishes <sam@pytes.net>
- |  @version    0.4.14 - Beta
- |
- |  @website    https://github.com/pytesNET/tail.DateTime
- |  @license    X11 / MIT License
- |  @copyright  Copyright © 2018 - 2019 SamBrishes, pytesNET <info@pytes.net>
- */
 
-/*custom for menus:*/
 #menu {
   vertical-align: top;
   display: inline-block;
@@ -28,7 +17,7 @@
 .filterselect p{
   
   font: 12px/1.5 "Helvetica Neue", Arial, Helvetica, sans-serif;
-  margin-top: 0px; !important
+  margin-top: 0px; 
   margin-left: 0px;
   margin-right: 0px;
   margin-bottom: 0px;

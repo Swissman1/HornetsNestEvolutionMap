@@ -321,7 +321,7 @@ var lyr_OpenStreetmap_0 = new ol.layer.Tile({
     'title': 'Open Street map',
     'opacity': 1.000000,
     source: new ol.source.XYZ({
-        attributions: ' &nbsp &middot; <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, CC-BY-SA</a>',
+        attributions: ' &nbsp &middot; <a class="attribute" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, CC-BY-SA</a>',
         url: 'http://tile.openstreetmap.org/{z}/{x}/{y}.png'
     })
 });
@@ -329,7 +329,7 @@ var lyr_stadia = new ol.layer.Tile({
     'title': 'Base Map',
     'opacity': 1.000000,
     source: new ol.source.XYZ({
-        attributions: ' &nbsp &middot; <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, CC-BY-SA</a>',
+        attributions: ' &nbsp &middot; <a class="attribute" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, CC-BY-SA</a>',
         url: 'https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}@2x.png?api_key=ce03ba7c-01c6-4dc4-ad8f-05920d5c9bea'
     })
 });
