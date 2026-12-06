@@ -1,0 +1,22 @@
+
+#newspaper{
+  width: 25%;
+}
+.figure-box{
+  width: clamp(50px, 75vw, 550px);
+
+}
+.postcard-image{
+    border: 1px solid var(--border-tan);
+      width: clamp(50px, 75vw, 550px);
+  border-radius: 3px;
+}
+#map {
+  width: clamp(240px,75vw,1920px);
+  height: clamp(240px, 50vh, 1920px);
+  margin: 15px clamp(10px, 12vw,500px);
+  border: 1px solid var(--border-tan);
+  border-radius: 3px;
+  position: relative;
+  
+}
