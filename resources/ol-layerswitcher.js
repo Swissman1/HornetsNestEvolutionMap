@@ -266,7 +266,7 @@ class LayerSwitcher extends Control {
         }
         const ul = document.createElement('ul');
         panel.appendChild(ul);
-
+        if(options.showMissingRoads !== undefined){
         // --- START: Added "Show all missing roads" checkbox ---
         const missingRoadsLi = document.createElement('li');
         missingRoadsLi.className = 'layer-switcher-missing-roads'; // Custom class for styling
@@ -299,7 +299,7 @@ class LayerSwitcher extends Control {
         // Prepend this new list item to the unordered list of layers
         ul.prepend(missingRoadsLi);
         // --- END: Added "Show all missing roads" checkbox ---
-
+    }
         // passing two map arguments instead of lyr as we're passing the map as the root of the layers tree
         // --- START: Modified call to static renderLayers_ to pass 'switcherInstance' ---
         LayerSwitcher.renderLayers_(switcherInstance, map, map, ul, options, function render(_changedLyr) {

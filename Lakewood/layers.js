@@ -2,12 +2,12 @@ var wms_layers = [];
 
 
         var lyr_OSMStandard = new ol.layer.Tile({
-            'title': 'OSM Standard',
+            'title': 'Open Street Map',
             'opacity': 1.000000,
             
             
             source: new ol.source.XYZ({
-            attributions: ' &nbsp &middot; <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, CC-BY-SA</a>',
+            attributions: '  <a class="attribute" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, CC-BY-SA</a>',
                 url: 'http://tile.openstreetmap.org/{z}/{x}/{y}.png'
             })
         });

@@ -1,0 +1,4 @@
+
+li{
+    font-size: clamp(10px, 14px,20px);
+}

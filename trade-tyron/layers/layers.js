@@ -2,7 +2,7 @@ var wms_layers = [];
 
 
         var lyr_OSMStandard = new ol.layer.Tile({
-            'title': 'OSM Standard',
+            'title': 'Open Street Map',
             'opacity': 1.000000,
             
             source: new ol.source.OSM()

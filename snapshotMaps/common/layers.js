@@ -80,7 +80,7 @@ var lyr_OpenStreetmap = new ol.layer.Tile({
     opacity: 1.0,
     visible: true,
     source: new ol.source.XYZ({
-        attributions: ' &nbsp &middot; <a class="attribute" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, CC-BY-SA</a>',
+        attributions: ' <a class="attribute" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, CC-BY-SA</a>',
         url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
     })
 });
