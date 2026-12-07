@@ -7,7 +7,6 @@ const map = initQgisMap({
   minZoom: 12,
   maxExtentMultiplier: 3,
     layerSwitcherOptions: {
-      showMissingRoads: false,
       onMissingRoadsChange: function(isChecked) {
         showAllMissingRoads = isChecked;
         const view = map.getView();
