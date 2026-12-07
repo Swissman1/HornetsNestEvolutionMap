@@ -12,7 +12,7 @@ var wms_layers = [];
             })
         });
 var lyr_LakewoodDam_modified = new ol.layer.Image({
-        opacity: 1,
+        opacity: 0.75,
         
     title: 'Lakewood Map<br />' ,
         
