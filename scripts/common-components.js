@@ -91,8 +91,9 @@ class SiteFooter extends HTMLElement {
         </section>
 
         <p>
+        <a href="${ROOT}AI-use-policy/index.html"> Responsible AI-Use Policy</a>
           &copy; 2026 The Crossroads of Charlotte. Map data generated via QGIS
-          &amp; OpenLayers. Last update: 12/2/2026
+          &amp; OpenLayers. Last update: 12/7/2026 <a href="mailto:info@crossroadsofcharlotte.org">Contact</a>
         </p>
       </footer>
     `;
