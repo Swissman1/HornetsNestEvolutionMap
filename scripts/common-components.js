@@ -14,7 +14,7 @@ class SiteHeader extends HTMLElement {
           <div class="dropdown">
             <button class="header-link dropbtn">Articles</button>
             <div class="dropdown-content">
-              <a href="${ROOT}lakewood/index.html">Lakewood Amusement park</a>
+              <a href="${ROOT}Lakewood/index.html">Lakewood Amusement park</a>
               <a href="${ROOT}Streetcar/index.html">Streetcars</a>
               <a href="${ROOT}trade-tyron/index.html">Trade and Tyron</a>
               <a href="${ROOT}thestory.html">The Story</a>
