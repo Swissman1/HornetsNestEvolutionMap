@@ -5,7 +5,7 @@
         decimals: 0 // This ensures no decimal places
     });
     noUiSlider.create(slider, {
-        start: [1760, 2026], // Initial values for the two handles
+        start: [1760, 1980], // Initial values for the two handles
         connect: true, // Connect the handles with a bar
         range: {
             'min': 1760,
