@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const MILESTONES = [
     { year: 1803, label: "Gold rush begins (1803)", color: "#5f6109" },
-    { year: 1856, label: "Railroad arrives (1856)", color: "#4a3f35" },
+    { year: 1856, label: "Railroad arrives", color: "#4a3f35" },
     // Add more whenever you want, e.g.:
      { year: 1842, label: "Union County split", color: "#7a6a58" },
     { year: 1885, label: "Cotton boom begins", color: "#3b3f3b" },
@@ -77,9 +77,10 @@ document.addEventListener("DOMContentLoaded", () => {
             borderColor: "#b4320a",
             backgroundColor: "#b4320a",
             yAxisID: "yLocal",
-            tension: 0.15,
+            tension: 0.30,
             spanGaps: true,
-            pointRadius: 3.5
+            pointRadius: 3.5,
+            
           },
           {
             label: "Mecklenburg County",
@@ -87,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
             borderColor: "#0f5f05",
             backgroundColor: "#0f5f05",
             yAxisID: "yLocal",
-            tension: 0.15,
+            tension: 0.30,
             pointRadius: 3.5
           }
         ]
@@ -211,7 +212,7 @@ document.addEventListener("DOMContentLoaded", () => {
             data: buildGrowthSeries("City", false),
             borderColor: "#b4320a",
             backgroundColor: "#b4320a",
-            tension: 0.15,
+            tension: 0.30,
             spanGaps: true,
             pointRadius: 3.5
           },
@@ -220,7 +221,7 @@ document.addEventListener("DOMContentLoaded", () => {
             data: buildGrowthSeries("County", false),
             borderColor: "#0f5f05",
             backgroundColor: "#0f5f05",
-            tension: 0.15,
+            tension: 0.30,
             spanGaps: true,
             pointRadius: 3.5
           }
@@ -360,7 +361,7 @@ document.addEventListener("DOMContentLoaded", () => {
             data: buildShareSeries("City", "County"),
             borderColor: "#b4320a",
             backgroundColor: "#b4320a",
-            tension: 0.15,
+            tension: 0.30,
             spanGaps: true,
             pointRadius: 3.5
           },
@@ -369,16 +370,17 @@ document.addEventListener("DOMContentLoaded", () => {
             data: buildShareSeries("County", "State"),
             borderColor: "#0f5f05",
             backgroundColor: "#0f5f05",
-            tension: 0.15,
+            tension: 0.30,
             spanGaps: true,
-            pointRadius: 3.5
+            pointRadius: 3.5,
+            hidden:true
           },
           {
             label: "Charlotte's Share of North Carolina (%)",
             data: buildShareSeries("City", "State"),
             borderColor: "#4a6fa5",
             backgroundColor: "#4a6fa5",
-            tension: 0.15,
+            tension: 0.30,
             spanGaps: true,
             pointRadius: 3.5
           }
