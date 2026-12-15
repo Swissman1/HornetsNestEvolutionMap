@@ -6,59 +6,87 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const MILESTONES = [
     { year: 1803, label: "Gold rush begins (1803)", color: "#5f6109" },
+    { year: 1842, label: "Union County split", color: "#7a6a58" },
+    {
+      start: 1883,
+      end: 1925,
+      label: "Cotton Mill Boom",
+      color: "#3b3f3b",
+      bgColor: "rgba(59, 63, 59, 0.08)"
+    },
     { year: 1856, label: "Railroad arrives", color: "#4a3f35" },
-    // Add more whenever you want, e.g.:
-     { year: 1842, label: "Union County split", color: "#7a6a58" },
-    { year: 1885, label: "Cotton boom begins", color: "#3b3f3b" },
-    // { year: 1920, label: "Refrigerated rail / dairy", color: "#7a6a58" }
   ];
+// Build reusable chartjs-plugin-annotation config (supports both point lines and period boxes)
+  const ANNOTATION_CONFIG = {
+    clip: false,
+    annotations: Object.fromEntries(
+      MILESTONES.map((ev, idx) => {
+        const isPeriod = ev.start != null && ev.end != null;
+        const key = isPeriod ? `period_${ev.start}_${ev.end}` : `milestone_${ev.year}`;
 
-  const milestonePlugin = {
-    id: "milestoneLines",
-    afterDatasetsDraw(chart) {
-      const { ctx, chartArea, scales } = chart;
-      const xScale = scales.x;
-      if (!xScale || !chartArea) return;
+        if (isPeriod) {
+          return [
+            key,
+            {
+              type: "box",
+              xMin: ev.start,
+              xMax: ev.end,
+              backgroundColor: ev.bgColor || "rgba(211, 200, 180, 0.18)",
+              borderColor: ev.color || "rgba(74, 63, 53, 0.35)",
+              borderWidth: 1,
+              borderDash: [3, 3],
+              drawTime: "beforeDatasetsDraw", // Keeps shading behind the data lines
+              label: {
+                display: true,
+                content: ev.label,
+                position: { x: "center", y: "start" },
+                yAdjust: 6 + (idx % 2) * 24,
+                backgroundColor: "rgba(244, 241, 235, 0.92)",
+                color: ev.color || "#4a3f35",
+                borderColor: "#d3c8b4",
+                borderWidth: 1,
+                borderRadius: 3,
+                padding: { x: 6, y: 3 },
+                font: {
+                  family: "'Lato', sans-serif",
+                  size: 11,
+                  weight: "600"
+                }
+              }
+            }
+          ];
+        }
 
-      const events = chart.options.plugins?.milestoneLines?.events || [];
-
-      ctx.save();
-      events.forEach((ev, idx) => {
-        const xPos = xScale.getPixelForValue(ev.year);
-        if (xPos < chartArea.left || xPos > chartArea.right) return;
-
-        // Vertical dashed line
-        ctx.beginPath();
-        ctx.setLineDash([4, 4]);
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = ev.color || "rgba(74, 63, 53, 0.65)";
-        ctx.moveTo(xPos, chartArea.top);
-        ctx.lineTo(xPos, chartArea.bottom);
-        ctx.stroke();
-
-        // Label badge near the top of the plot area
-        ctx.setLineDash([]);
-        ctx.font = "600 11px 'Lato', sans-serif";
-        const textWidth = ctx.measureText(ev.label).width;
-        const padX = 5;
-        const boxHeight = 18;
-        const yOffset = chartArea.top + 6 + (idx % 2) * 22;
-
-        // Keep label inside chart bounds if near right edge
-        const drawLeft = xPos + textWidth + padX * 2 + 4 > chartArea.right
-          ? xPos - textWidth - padX * 2 - 4
-          : xPos + 4;
-
-        ctx.fillStyle = "rgba(244, 241, 235, 0.9)";
-        ctx.fillRect(drawLeft, yOffset, textWidth + padX * 2, boxHeight);
-
-        ctx.fillStyle = ev.color || "#4a3f35";
-        ctx.textAlign = "left";
-        ctx.textBaseline = "middle";
-        ctx.fillText(ev.label, drawLeft + padX, yOffset + boxHeight / 2);
-      });
-      ctx.restore();
-    }
+        return [
+          key,
+          {
+            type: "line",
+            scaleID: "x",
+            value: ev.year,
+            borderColor: ev.color || "rgba(74, 63, 53, 0.65)",
+            borderWidth: 1.5,
+            borderDash: [4, 4],
+            label: {
+              display: true,
+              content: ev.label,
+              position: "start",
+              yAdjust: (idx % 2) * 24,
+              backgroundColor: "rgba(244, 241, 235, 0.92)",
+              color: ev.color || "#4a3f35",
+              borderColor: "#d3c8b4",
+              borderWidth: 1,
+              borderRadius: 3,
+              padding: { x: 5, y: 3 },
+              font: {
+                family: "'Lato', sans-serif",
+                size: 11,
+                weight: "600"
+              }
+            }
+          }
+        ];
+      })
+    )
   };
 
   // 1. Total Population Chart
@@ -68,7 +96,6 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     const popChart = new Chart(popCanvas.getContext("2d"), {
       type: "line",
-      plugins: [milestonePlugin],
       data: {
         datasets: [
           {
@@ -79,8 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
             yAxisID: "yLocal",
             tension: 0.30,
             spanGaps: true,
-            pointRadius: 3.5,
-            
+            pointRadius: 3.5
           },
           {
             label: "Mecklenburg County",
@@ -101,9 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
           intersect: false
         },
         plugins: {
-          milestoneLines: {
-            events: MILESTONES
-          },
+          annotation: ANNOTATION_CONFIG,
           tooltip: {
             callbacks: {
               title: items => `Year: ${items[0].parsed.x}`,
@@ -204,7 +228,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const growthChart = new Chart(relGrowthCanvas.getContext("2d"), {
       type: "line",
-      plugins: [milestonePlugin],
       data: {
         datasets: [
           {
@@ -235,9 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
           intersect: false
         },
         plugins: {
-          milestoneLines: {
-            events: MILESTONES
-          },
+          annotation: ANNOTATION_CONFIG,
           tooltip: {
             callbacks: {
               title: items => {
@@ -353,7 +374,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (shareCanvas) {
     const shareChart = new Chart(shareCanvas.getContext("2d"), {
       type: "line",
-      plugins: [milestonePlugin],
       data: {
         datasets: [
           {
@@ -373,7 +393,7 @@ document.addEventListener("DOMContentLoaded", () => {
             tension: 0.30,
             spanGaps: true,
             pointRadius: 3.5,
-            hidden:true
+            hidden: true
           },
           {
             label: "Charlotte's Share of North Carolina (%)",
@@ -394,9 +414,7 @@ document.addEventListener("DOMContentLoaded", () => {
           intersect: false
         },
         plugins: {
-          milestoneLines: {
-            events: MILESTONES
-          },
+          annotation: ANNOTATION_CONFIG,
           tooltip: {
             callbacks: {
               title: items => `Year: ${items[0].parsed.x}`,
