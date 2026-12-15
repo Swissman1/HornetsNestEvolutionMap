@@ -4,6 +4,63 @@ document.addEventListener("DOMContentLoaded", () => {
   const citySeries = years.map(y => ({ x: y, y: popData[y].City }));
   const countySeries = years.map(y => ({ x: y, y: popData[y].County }));
 
+  const MILESTONES = [
+    { year: 1803, label: "Gold rush begins (1803)", color: "#5f6109" },
+    { year: 1856, label: "Railroad arrives (1856)", color: "#4a3f35" },
+    // Add more whenever you want, e.g.:
+     { year: 1842, label: "Union County split", color: "#7a6a58" },
+    { year: 1885, label: "Cotton boom begins", color: "#3b3f3b" },
+    // { year: 1920, label: "Refrigerated rail / dairy", color: "#7a6a58" }
+  ];
+
+  const milestonePlugin = {
+    id: "milestoneLines",
+    afterDatasetsDraw(chart) {
+      const { ctx, chartArea, scales } = chart;
+      const xScale = scales.x;
+      if (!xScale || !chartArea) return;
+
+      const events = chart.options.plugins?.milestoneLines?.events || [];
+
+      ctx.save();
+      events.forEach((ev, idx) => {
+        const xPos = xScale.getPixelForValue(ev.year);
+        if (xPos < chartArea.left || xPos > chartArea.right) return;
+
+        // Vertical dashed line
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = ev.color || "rgba(74, 63, 53, 0.65)";
+        ctx.moveTo(xPos, chartArea.top);
+        ctx.lineTo(xPos, chartArea.bottom);
+        ctx.stroke();
+
+        // Label badge near the top of the plot area
+        ctx.setLineDash([]);
+        ctx.font = "600 11px 'Lato', sans-serif";
+        const textWidth = ctx.measureText(ev.label).width;
+        const padX = 5;
+        const boxHeight = 18;
+        const yOffset = chartArea.top + 6 + (idx % 2) * 22;
+
+        // Keep label inside chart bounds if near right edge
+        const drawLeft = xPos + textWidth + padX * 2 + 4 > chartArea.right
+          ? xPos - textWidth - padX * 2 - 4
+          : xPos + 4;
+
+        ctx.fillStyle = "rgba(244, 241, 235, 0.9)";
+        ctx.fillRect(drawLeft, yOffset, textWidth + padX * 2, boxHeight);
+
+        ctx.fillStyle = ev.color || "#4a3f35";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(ev.label, drawLeft + padX, yOffset + boxHeight / 2);
+      });
+      ctx.restore();
+    }
+  };
+
   // 1. Total Population Chart
   const popCanvas = document.getElementById("basePopulationChart");
   if (!popCanvas) {
@@ -11,6 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     const popChart = new Chart(popCanvas.getContext("2d"), {
       type: "line",
+      plugins: [milestonePlugin],
       data: {
         datasets: [
           {
@@ -42,6 +100,9 @@ document.addEventListener("DOMContentLoaded", () => {
           intersect: false
         },
         plugins: {
+          milestoneLines: {
+            events: MILESTONES
+          },
           tooltip: {
             callbacks: {
               title: items => `Year: ${items[0].parsed.x}`,
@@ -142,12 +203,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const growthChart = new Chart(relGrowthCanvas.getContext("2d"), {
       type: "line",
+      plugins: [milestonePlugin],
       data: {
         datasets: [
           {
             label: "Charlotte (People / yr)",
             data: buildGrowthSeries("City", false),
-       borderColor: "#b4320a",
+            borderColor: "#b4320a",
             backgroundColor: "#b4320a",
             tension: 0.15,
             spanGaps: true,
@@ -172,6 +234,9 @@ document.addEventListener("DOMContentLoaded", () => {
           intersect: false
         },
         plugins: {
+          milestoneLines: {
+            events: MILESTONES
+          },
           tooltip: {
             callbacks: {
               title: items => {
@@ -265,7 +330,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-// Helper: computes percentage share (part / parent * 100)
+  // Helper: computes percentage share (part / parent * 100)
   function buildShareSeries(partField, parentField) {
     return years.map(y => {
       const part = popData[y][partField];
@@ -283,11 +348,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 3. Share of Parent Population Chart
-  // 3. Share of Parent Population Chart
   const shareCanvas = document.getElementById("sharePopulationChart");
   if (shareCanvas) {
-    new Chart(shareCanvas.getContext("2d"), {
+    const shareChart = new Chart(shareCanvas.getContext("2d"), {
       type: "line",
+      plugins: [milestonePlugin],
       data: {
         datasets: [
           {
@@ -327,6 +392,9 @@ document.addEventListener("DOMContentLoaded", () => {
           intersect: false
         },
         plugins: {
+          milestoneLines: {
+            events: MILESTONES
+          },
           tooltip: {
             callbacks: {
               title: items => `Year: ${items[0].parsed.x}`,
@@ -356,6 +424,7 @@ document.addEventListener("DOMContentLoaded", () => {
             type: "linear",
             position: "right",
             beginAtZero: true,
+            suggestedMax: 100,
             title: {
               display: true,
               text: "Share of Population (%)"
@@ -367,5 +436,23 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
     });
+
+    const shareZoomToggle = document.getElementById("shareZoomToggle");
+    if (shareZoomToggle) {
+      shareZoomToggle.addEventListener("change", e => {
+        const zoomStateShares = e.target.checked;
+        shareChart.setDatasetVisibility(0, !zoomStateShares);
+
+        if (zoomStateShares) {
+          delete shareChart.options.scales.y.suggestedMax;
+          shareChart.options.scales.y.title.text = "Share of North Carolina Population (%)";
+        } else {
+          shareChart.options.scales.y.suggestedMax = 100;
+          shareChart.options.scales.y.title.text = "Share of Population (%)";
+        }
+
+        shareChart.update();
+      });
+    }
   }
-  });
+});
