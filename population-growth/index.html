@@ -13,7 +13,7 @@
         "@type": "WebSite",
         "name": "The Crossroads of Charlotte",
         "datePublished": "2025-05-03T08:00:00+05:00",
-        "dateModified": "2026-12-15T13:05:00-05:00",
+        "dateModified": "2026-12-15T13:45:00-05:00",
         "url": "https://swissman1.github.io/HornetsNestEvolutionMap/"
       }
     </script>
@@ -30,18 +30,32 @@
       </div>
       <p>
         There has never been a time since 1900 when Charlotte was not growing rapidly. It may feel new, but the record shows us otherwise! It was founded as a backcountry trading post, and courthouse, so that people wouldn't have to travel as far to register deeds, and remained a forgotten village until the railroads came in during the mid 19th century. Since then, we have seen the rise of the cotton industry, which needed people, then farming for trade became viable, and once refrigerated rail was common, dairy was a major industry in the county.
-        The chart below shows this!
+        The charts below show this, and other surprises!
       </p>
 
-      <div class="chart-controls">
-        <label>
-          <input type="checkbox" id="logScaleToggle"> Logarithmic Y-axis (compare growth rates)
-        </label>
-      </div>
-
-      <div class="chart-wrapper">
-        <canvas id="populationChart"></canvas>
-      </div>
+      <section class="chart-section">
+        <h3>Total Population Over Time</h3>
+        <div class="chart-controls">
+          <label>
+            <input type="checkbox" id="logScaleToggle"> Logarithmic Y scale (better shows growth rates)
+          </label>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="basePopulationChart"></canvas>
+        </div>
+      </section>
+      <p>Charlotte wasn't formally counted by the US Census as a distinct town seperately from the county,due to size until 1850. Its incredible to realize how few people lived here before the 1890s. Something interesting to note, is that for much of our history, the city limits would have remained a small part of the county.  </p>
+      <section class="chart-section">
+        <h3>Relative Growth Rate Over Time</h3>
+        <div class="chart-controls">
+          <label>
+            <input type="checkbox" id="growthPctToggle"> Show as Annualized % instead of People / yr (Log Scale)
+          </label>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="growthPopulationChart"></canvas>
+        </div>
+      </section>
     </main>
 
     <site-footer></site-footer>

@@ -3,107 +3,265 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const citySeries = years.map(y => ({ x: y, y: popData[y].City }));
   const countySeries = years.map(y => ({ x: y, y: popData[y].County }));
-  const stateSeries = years.map(y => ({ x: y, y: popData[y].State }));
 
-  const canvas = document.getElementById("populationChart");
-  if (!canvas) return;
-
-  const popChart = new Chart(canvas.getContext("2d"), {
-    type: "line",
-    data: {
-      datasets: [
-        {
-          label: "Charlotte (City)",
-          data: citySeries,
-          borderColor: "#b4320a",
-          backgroundColor: "#b4320a",
-          yAxisID: "yLocal",
-          tension: 0.15,
-          spanGaps: true,
-          pointRadius: 3.5
-        },
-        {
-          label: "Mecklenburg County",
-          data: countySeries,
-          borderColor: "#0f5f05",
-          backgroundColor: "#0f5f05",
-          yAxisID: "yLocal",
-          tension: 0.15,
-          pointRadius: 3.5
-        }
-
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: {
-        mode: "index",
-        intersect: false
+  // 1. Total Population Chart
+  const popCanvas = document.getElementById("basePopulationChart");
+  if (!popCanvas) {
+    console.error("Could not find #basePopulationChart Canvas");
+  } else {
+    const popChart = new Chart(popCanvas.getContext("2d"), {
+      type: "line",
+      data: {
+        datasets: [
+          {
+            label: "Charlotte (City)",
+            data: citySeries,
+            borderColor: "#b4320a",
+            backgroundColor: "#b4320a",
+            yAxisID: "yLocal",
+            tension: 0.15,
+            spanGaps: true,
+            pointRadius: 3.5
+          },
+          {
+            label: "Mecklenburg County",
+            data: countySeries,
+            borderColor: "#0f5f05",
+            backgroundColor: "#0f5f05",
+            yAxisID: "yLocal",
+            tension: 0.15,
+            pointRadius: 3.5
+          }
+        ]
       },
-      plugins: {
-        tooltip: {
-          callbacks: {
-            title: items => `Year: ${items[0].parsed.x}`,
-            label: ctx => {
-              const val = ctx.parsed.y;
-              return val == null
-                ? `${ctx.dataset.label}: No data`
-                : `${ctx.dataset.label}: ${val.toLocaleString()}`;
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          mode: "index",
+          intersect: false
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              title: items => `Year: ${items[0].parsed.x}`,
+              label: ctx => {
+                const val = ctx.parsed.y;
+                return val == null
+                  ? `${ctx.dataset.label}: No data`
+                  : `${ctx.dataset.label}: ${val.toLocaleString()}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            type: "linear",
+            min: 1790,
+            max: 2025,
+            ticks: {
+              stepSize: 20,
+              callback: val => val.toString()
+            },
+            title: {
+              display: true,
+              text: "Year"
+            }
+          },
+          yLocal: {
+            type: "linear",
+            position: "right",
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: "City & County Population"
+            },
+            ticks: {
+              callback: val => val.toLocaleString()
             }
           }
         }
+      }
+    });
+
+    const logToggle = document.getElementById("logScaleToggle");
+    if (logToggle) {
+      logToggle.addEventListener("change", e => {
+        const scaleType = e.target.checked ? "logarithmic" : "linear";
+        popChart.options.scales.yLocal.type = scaleType;
+        popChart.update();
+      });
+    }
+  }
+
+  // Signed-log transform so negative dips (-436/yr) plot below 0 on a log-spaced axis
+  const SYMLOG_SCALE = 10;
+  function toSymlog(val) {
+    return Math.sign(val) * Math.log10(1 + Math.abs(val) / SYMLOG_SCALE);
+  }
+
+  const SYMLOG_TICKS = [-1000, -100, 0, 100, 1000, 10000, 100000];
+
+  function buildGrowthSeries(field, asPercent = false) {
+    const validPoints = years
+      .filter(y => typeof popData[y][field] === "number" && popData[y][field] > 0)
+      .map(y => ({ year: y, val: popData[y][field] }));
+
+    const series = [];
+    for (let i = 1; i < validPoints.length; i++) {
+      const prev = validPoints[i - 1];
+      const curr = validPoints[i];
+      const span = curr.year - prev.year;
+
+      if (asPercent) {
+        const cagr = (Math.pow(curr.val / prev.val, 1 / span) - 1) * 100;
+        series.push({
+          x: curr.year,
+          y: Number(cagr.toFixed(2)),
+          fromYear: prev.year,
+          span
+        });
+      } else {
+        const peoplePerYear = Math.round((curr.val - prev.val) / span);
+        series.push({
+          x: curr.year,
+          y: toSymlog(peoplePerYear),
+          rawRate: peoplePerYear,
+          fromYear: prev.year,
+          span
+        });
+      }
+    }
+    return series;
+  }
+
+  // 2. Growth Rate Chart (Signed-Log People / yr primary, toggleable to %)
+  const relGrowthCanvas = document.getElementById("growthPopulationChart");
+  if (relGrowthCanvas) {
+    let showAsPercent = false;
+
+    const growthChart = new Chart(relGrowthCanvas.getContext("2d"), {
+      type: "line",
+      data: {
+        datasets: [
+          {
+            label: "Charlotte (People / yr)",
+            data: buildGrowthSeries("City", false),
+            borderColor: "#031891",
+            backgroundColor: "#001580",
+            tension: 0.15,
+            spanGaps: true,
+            pointRadius: 3.5
+          },
+          {
+            label: "Mecklenburg County (People / yr)",
+            data: buildGrowthSeries("County", false),
+            borderColor: "#8fa81e",
+            backgroundColor: "#cae64e",
+            tension: 0.15,
+            spanGaps: true,
+            pointRadius: 3.5
+          }
+        ]
       },
-      scales: {
-        x: {
-          type: "linear",
-          min: 1790,
-          max: 2025,
-          ticks: {
-            stepSize: 20,
-            callback: val => val.toString()
-          },
-          title: {
-            display: true,
-            text: "Year"
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          mode: "index",
+          intersect: false
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              title: items => {
+                const pt = items[0].raw;
+                return `${pt.fromYear}–${pt.x} (${pt.span}-yr span)`;
+              },
+              label: ctx => {
+                const pt = ctx.raw;
+                if (showAsPercent) {
+                  const val = ctx.parsed.y;
+                  if (val == null) return `${ctx.dataset.label}: No data`;
+                  const sign = val > 0 ? "+" : "";
+                  return `${ctx.dataset.label}: ${sign}${val.toFixed(2)}% / yr`;
+                }
+                const rate = pt.rawRate;
+                if (rate == null) return `${ctx.dataset.label}: No data`;
+                const sign = rate > 0 ? "+" : "";
+                return `${ctx.dataset.label}: ${sign}${rate.toLocaleString()} people / yr`;
+              }
+            }
           }
         },
-        yLocal: {
-          type: "linear",
-          position: "left",
-          beginAtZero: true,
-          title: {
-            display: true,
-            text: "City & County Population"
+        scales: {
+          x: {
+            type: "linear",
+            min: 1790,
+            max: 2025,
+            ticks: {
+              stepSize: 20,
+              callback: val => val.toString()
+            },
+            title: {
+              display: true,
+              text: "Year"
+            }
           },
-          ticks: {
-            callback: val => val.toLocaleString()
-          }
-        },
-        yState: {
-          type: "linear",
-          position: "right",
-          beginAtZero: true,
-          grid: { drawOnChartArea: false },
-          title: {
-            display: true,
-            text: "State Population"
-          },
-          ticks: {
-            callback: val => `${(val / 1e6).toFixed(1)}M`
+          y: {
+            type: "linear",
+            position: "right",
+            min: toSymlog(-1000),
+            max: toSymlog(100000),
+            afterBuildTicks: axis => {
+              if (!showAsPercent) {
+                axis.ticks = SYMLOG_TICKS.map(v => ({ value: toSymlog(v), realVal: v }));
+              }
+            },
+            title: {
+              display: true,
+              text: "People Added per Year (Log Scale)"
+            },
+            ticks: {
+              callback: function (val, index, ticks) {
+                if (showAsPercent) return `${val}%`;
+                const real = ticks[index]?.realVal;
+                return real != null ? real.toLocaleString() : "";
+              }
+            },
+            grid: {
+              color: ctx => (Math.abs(ctx.tick.value) < 1e-6 ? "#666" : "rgba(0, 0, 0, 0.1)")
+            }
           }
         }
       }
-    }
-  });
-
-  const logToggle = document.getElementById("logScaleToggle");
-  if (logToggle) {
-    logToggle.addEventListener("change", e => {
-      const scaleType = e.target.checked ? "logarithmic" : "linear";
-      popChart.options.scales.yLocal.type = scaleType;
-      popChart.options.scales.yState.type = scaleType;
-      popChart.update();
     });
+
+    const growthPctToggle = document.getElementById("growthPctToggle");
+    if (growthPctToggle) {
+      growthPctToggle.addEventListener("change", e => {
+        showAsPercent = e.target.checked;
+        const unitLabel = showAsPercent ? "Annualized %" : "People / yr";
+
+        growthChart.data.datasets[0].label = `Charlotte (${unitLabel})`;
+        growthChart.data.datasets[0].data = buildGrowthSeries("City", showAsPercent);
+
+        growthChart.data.datasets[1].label = `Mecklenburg County (${unitLabel})`;
+        growthChart.data.datasets[1].data = buildGrowthSeries("County", showAsPercent);
+
+        const yScale = growthChart.options.scales.y;
+        if (showAsPercent) {
+          delete yScale.min;
+          delete yScale.max;
+          yScale.title.text = "Annualized Growth Rate (%)";
+        } else {
+          yScale.min = toSymlog(-1000);
+          yScale.max = toSymlog(100000);
+          yScale.title.text = "People Added per Year (Log Scale)";
+        }
+
+        growthChart.update();
+      });
+    }
   }
 });
