@@ -221,14 +221,19 @@ function createDynamicRoadStyle(layerBaseStyle) {
     const styleCache = new Map();
     
     const zoomThresholds = {
-        'Highway': 7, 'Freeway': 8, 'Major Road': 9, 'Trunk Road': 9.0,
-        'Minor Road': 11, 'Collecting Residential Road': 11.75,
-        'RAMP': 11.8, 'Neighborhood Road': 12.6
+        'Highway': 7, 
+        'Freeway': 8, 
+        'Major Road': 9.5, 
+        'Trunk Road': 9.0,
+        'Collecting Residential Road': 10.0,
+        'Minor Road': 11.7, 
+        'RAMP': 12.65, 
+        'Neighborhood Road': 12.6
     };
 
     const widthMap = {
         'Main': 7.7, 'Highway': 8, 'Freeway': 7, 'Major Road': 5.3, 'Minor Road': 3.0,
-        'RAMP': 2.8, 'Collecting Residential Road': 4.4, 'Trunk Road': 5.0, 'Neighborhood Road': 2.7
+        'RAMP': 3.2, 'Collecting Residential Road': 4.4, 'Trunk Road': 5.0, 'Neighborhood Road': 2.7
     };
     return function(feature, resolution) {
         // Ensure 'map' is defined before trying to access its view
@@ -240,7 +245,6 @@ function createDynamicRoadStyle(layerBaseStyle) {
 
         const roadType = feature.get('Road Type'); // Get the "Road Type" attribute from the feature
         const currentZoom = map.getView().getZoom();;
-        
         const zoomThreshold = zoomThresholds[roadType] || 12.5;
         if (currentZoom < zoomThreshold) return null;
 

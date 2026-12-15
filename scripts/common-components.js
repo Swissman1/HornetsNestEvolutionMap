@@ -133,7 +133,7 @@ class WipBanner extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
       <div class="wip-banner" role="status">
-        <h3>Pardon our Dust: This article is still under development. You may find some trail-offs and issues. But it's here to view, and you're getting the inside track! </h3>
+        <h3>Pardon our Dust: This article is still under development. You may find some trail-offs and issues. But it's here, and you get to be an insider! </h3>
       </div>
     `;
   }

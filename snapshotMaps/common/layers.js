@@ -2,10 +2,10 @@ const ROAD_CONFIG = {
     'Freeway':                     { minZoom: 8.0,   width: 7.0  },
     'Highway':                     { minZoom: 7.0,   width: 6.77 },
     'Trunk Road':                  { minZoom: 9.0,   width: 5.6  },
-    'Major Road':                  { minZoom: 9.0,   width: 5.3  },
-    'Minor Road':                  { minZoom: 10.75, width: 4.45 },
-    'Collecting Residential Road': { minZoom: 11.25, width: 3.5  },
-    'RAMP':                        { minZoom: 11.5,  width: 2.95 },
+    'Major Road':                  { minZoom: 9.5,   width: 5.3  },
+    'Minor Road':                  { minZoom: 10.0, width: 4.45 },
+    'Collecting Residential Road': { minZoom: 10.75, width: 3.5  },
+    'RAMP':                        { minZoom: 12.5,  width: 2.95 },
     'Neighborhood Road':           { minZoom: 12.15, width: 2.9  },
     'default':                     { minZoom: 12.5,  width: null }
 };
@@ -50,10 +50,11 @@ function createDynamicRoadStyle(layerBaseStyle) {
         const roadType = feature.get('Road Type');
         const config = ROAD_CONFIG[roadType] || ROAD_CONFIG['default'];
         const currentZoom = map.getView().getZoom();
-
+        
         if (currentZoom < config.minZoom * factor) {
             return null;
         }
+        console.log("Current Zoom:"+currentZoom)
 
         const roadAdd = feature.get('First Seen');
         const featureYear = roadAdd ? new Date(roadAdd).getFullYear() : null;
