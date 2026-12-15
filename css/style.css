@@ -58,6 +58,11 @@ h2 {
   padding-bottom: clamp(5px, 0.25vh,25px);
   margin-bottom: clamp(5,0.8vh,20px);
 }
+h5{
+  font-size: clamp(0.9rem, 1vw, 1.6rem);
+  border-bottom: 1.5px solid var(--border-tan);
+  padding-bottom: clamp(5px, 0.1vh,25px);
+  margin-bottom: clamp(5px,0.2vh,20px);}
 .figure-box {
     margin-bottom: 0;
 }
@@ -254,7 +259,6 @@ main {
 figure,
 .figure-box {
   display: block;
-  margin: 0 auto;
   text-align: center;
 }
 
@@ -263,6 +267,12 @@ figure img {
   display: block;
   margin: 0 auto;
 }
+.figure-box > img,
+figure > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 .figure-box figcaption,
 figure figcaption {
@@ -270,7 +280,7 @@ figure figcaption {
   text-align: center;
 }
 
-#map {
+/* #map {
   display: block;
   margin: 0 auto;
-}
+} */

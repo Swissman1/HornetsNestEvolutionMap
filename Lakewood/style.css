@@ -20,9 +20,22 @@
   flex: 0 1 auto;
   margin: 0;
 }
+h5{
+  margin: 0 ;
+}
+#law-figure{
+  width: clamp(75px,35vw,400px);
+}
+#law-excerpt{
+  width: clamp(72px,35vw,398px);
+}
+#fishing-ad{
+  width: clamp(60px,20vw,250px);
+  
+}
 .postcard-image{
     border: 1px solid var(--border-tan);
-      width: clamp(50px, 75vw, 550px);
+      width: clamp(50px, 75vw, 500px);
   border-radius: 3px;
 }
 #map {
