@@ -147,8 +147,8 @@ document.addEventListener("DOMContentLoaded", () => {
           {
             label: "Charlotte (People / yr)",
             data: buildGrowthSeries("City", false),
-            borderColor: "#031891",
-            backgroundColor: "#001580",
+       borderColor: "#b4320a",
+            backgroundColor: "#b4320a",
             tension: 0.15,
             spanGaps: true,
             pointRadius: 3.5
@@ -156,8 +156,8 @@ document.addEventListener("DOMContentLoaded", () => {
           {
             label: "Mecklenburg County (People / yr)",
             data: buildGrowthSeries("County", false),
-            borderColor: "#8fa81e",
-            backgroundColor: "#cae64e",
+            borderColor: "#0f5f05",
+            backgroundColor: "#0f5f05",
             tension: 0.15,
             spanGaps: true,
             pointRadius: 3.5
@@ -264,4 +264,108 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   }
-});
+
+// Helper: computes percentage share (part / parent * 100)
+  function buildShareSeries(partField, parentField) {
+    return years.map(y => {
+      const part = popData[y][partField];
+      const parent = popData[y][parentField];
+      if (typeof part !== "number" || typeof parent !== "number" || parent === 0) {
+        return { x: y, y: null };
+      }
+      return {
+        x: y,
+        y: Number(((part / parent) * 100).toFixed(2)),
+        part,
+        parent
+      };
+    });
+  }
+
+  // 3. Share of Parent Population Chart
+  // 3. Share of Parent Population Chart
+  const shareCanvas = document.getElementById("sharePopulationChart");
+  if (shareCanvas) {
+    new Chart(shareCanvas.getContext("2d"), {
+      type: "line",
+      data: {
+        datasets: [
+          {
+            label: "Charlotte's Share of Mecklenburg County (%)",
+            data: buildShareSeries("City", "County"),
+            borderColor: "#b4320a",
+            backgroundColor: "#b4320a",
+            tension: 0.15,
+            spanGaps: true,
+            pointRadius: 3.5
+          },
+          {
+            label: "Mecklenburg's Share of North Carolina (%)",
+            data: buildShareSeries("County", "State"),
+            borderColor: "#0f5f05",
+            backgroundColor: "#0f5f05",
+            tension: 0.15,
+            spanGaps: true,
+            pointRadius: 3.5
+          },
+          {
+            label: "Charlotte's Share of North Carolina (%)",
+            data: buildShareSeries("City", "State"),
+            borderColor: "#4a6fa5",
+            backgroundColor: "#4a6fa5",
+            tension: 0.15,
+            spanGaps: true,
+            pointRadius: 3.5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          mode: "index",
+          intersect: false
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              title: items => `Year: ${items[0].parsed.x}`,
+              label: ctx => {
+                const pt = ctx.raw;
+                if (pt.y == null) return `${ctx.dataset.label}: No data`;
+                return `${ctx.dataset.label}: ${pt.y.toFixed(1)}% (${pt.part.toLocaleString()} of ${pt.parent.toLocaleString()})`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            type: "linear",
+            min: 1790,
+            max: 2025,
+            ticks: {
+              stepSize: 20,
+              callback: val => val.toString()
+            },
+            title: {
+              display: true,
+              text: "Year"
+            }
+          },
+          y: {
+            type: "linear",
+            position: "right",
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: "Share of Population (%)"
+            },
+            ticks: {
+              callback: val => `${val}%`
+            }
+          }
+        }
+      }
+    });
+  }
+  });

@@ -44,7 +44,10 @@
           <canvas id="basePopulationChart"></canvas>
         </div>
       </section>
-      <p>Charlotte wasn't formally counted by the US Census as a distinct town seperately from the county,due to size until 1850. Its incredible to realize how few people lived here before the 1890s. Something interesting to note, is that for much of our history, the city limits would have remained a small part of the county.  </p>
+  <p>
+        Charlotte wasn't formally counted by the US Census as a distinct town separately from the county, due to size, until 1850. It's incredible to realize how few people lived here before the 1890s. Something interesting to note is that for much of our history, the city limits remained a small part of the county.
+      </p>
+
       <section class="chart-section">
         <h3>Relative Growth Rate Over Time</h3>
         <div class="chart-controls">
@@ -54,6 +57,18 @@
         </div>
         <div class="chart-wrapper">
           <canvas id="growthPopulationChart"></canvas>
+        </div>
+      </section>
+
+<section class="chart-section">
+        <h3>Share of Parent Population Over Time</h3>
+        <div class="chart-controls">
+          <label>
+            <input type="checkbox" id="shareZoomToggle"> Zoom in on State shares (hide City % of County)
+          </label>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="sharePopulationChart"></canvas>
         </div>
       </section>
     </main>
