@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="../scripts/common-components.js"></script>
+    <site-boiler></site-boiler>
+    <link rel="stylesheet" href="style.css">
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "The Crossroads of Charlotte",
+        "datePublished": "2025-05-03T08:00:00+05:00",
+        "dateModified": "2026-12-15T13:05:00-05:00",
+        "url": "https://swissman1.github.io/HornetsNestEvolutionMap/"
+      }
+    </script>
+    <title>Charlotte Population - The Crossroads of Charlotte</title>
+  </head>
+
+  <body>
+    <site-header></site-header>
+    <wip-banner></wip-banner>
+
+    <main>
+      <div>
+        <h2 class="title-header">Growth: Charlotte's Constant Force</h2>
+      </div>
+      <p>
+        There has never been a time since 1900 when Charlotte was not growing rapidly. It may feel new, but the record shows us otherwise! It was founded as a backcountry trading post, and courthouse, so that people wouldn't have to travel as far to register deeds, and remained a forgotten village until the railroads came in during the mid 19th century. Since then, we have seen the rise of the cotton industry, which needed people, then farming for trade became viable, and once refrigerated rail was common, dairy was a major industry in the county.
+        The chart below shows this!
+      </p>
+
+      <div class="chart-controls">
+        <label>
+          <input type="checkbox" id="logScaleToggle"> Logarithmic Y-axis (compare growth rates)
+        </label>
+      </div>
+
+      <div class="chart-wrapper">
+        <canvas id="populationChart"></canvas>
+      </div>
+    </main>
+
+    <site-footer></site-footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="../scripts/population.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
