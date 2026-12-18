@@ -1,5 +1,17 @@
 document.addEventListener("DOMContentLoaded", () => {
   const years = Object.keys(popData).map(Number).sort((a, b) => a - b);
+  const townYears = typeof townData !== "undefined"
+    ? Object.keys(townData).map(Number).sort((a, b) => a - b)
+    : [];
+
+  const TOWNS = [
+    { name: "Cornelius", color: "#8c564b" },
+    { name: "Davidson", color: "#6a5acd" },
+    { name: "Huntersville", color: "#1f77b4" },
+    { name: "Matthews", color: "#d97706" },
+    { name: "Mint Hill", color: "#7f7f7f" },
+    { name: "Pineville", color: "#008080" }
+  ];
 
   const citySeries = years.map(y => ({ x: y, y: popData[y].City }));
   const countySeries = years.map(y => ({ x: y, y: popData[y].County }));
@@ -7,16 +19,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const MILESTONES = [
     { year: 1803, label: "Gold rush begins (1803)", color: "#5f6109" },
     { year: 1842, label: "Union County split", color: "#7a6a58" },
+    { year: 1856, label: "Railroad arrives", color: "#4a3f35" },
     {
-      start: 1883,
-      end: 1925,
+      start: 1885,
+      end: 1930,
       label: "Cotton Mill Boom",
       color: "#3b3f3b",
       bgColor: "rgba(59, 63, 59, 0.08)"
     },
-    { year: 1856, label: "Railroad arrives", color: "#4a3f35" },
+    {
+      start: 1920,
+      end: 1955,
+      label: "Refrigerated Rail / Dairy Era",
+      color: "#0f5f05",
+      bgColor: "rgba(15, 95, 5, 0.07)"
+    }
   ];
-// Build reusable chartjs-plugin-annotation config (supports both point lines and period boxes)
+
+  // Build reusable chartjs-plugin-annotation config (supports both point lines and period boxes)
   const ANNOTATION_CONFIG = {
     clip: false,
     annotations: Object.fromEntries(
@@ -35,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
               borderColor: ev.color || "rgba(74, 63, 53, 0.35)",
               borderWidth: 1,
               borderDash: [3, 3],
-              drawTime: "beforeDatasetsDraw", // Keeps shading behind the data lines
+              drawTime: "beforeDatasetsDraw",
               label: {
                 display: true,
                 content: ev.label,
@@ -89,11 +109,31 @@ document.addEventListener("DOMContentLoaded", () => {
     )
   };
 
+  // Helper: town population series
+  function buildTownSeries(townName) {
+    return townYears.map(y => {
+      const val = townData[y][townName];
+      return { x: y, y: typeof val === "number" ? val : null };
+    });
+  }
+
   // 1. Total Population Chart
   const popCanvas = document.getElementById("basePopulationChart");
   if (!popCanvas) {
     console.error("Could not find #basePopulationChart Canvas");
   } else {
+    const townPopDatasets = TOWNS.map(t => ({
+      label: t.name,
+      data: buildTownSeries(t.name),
+      borderColor: t.color,
+      backgroundColor: t.color,
+      yAxisID: "yLocal",
+      borderWidth: 1.75,
+      tension: 0.30,
+      spanGaps: false,
+      pointRadius: 2.5
+    }));
+
     const popChart = new Chart(popCanvas.getContext("2d"), {
       type: "line",
       data: {
@@ -116,7 +156,8 @@ document.addEventListener("DOMContentLoaded", () => {
             yAxisID: "yLocal",
             tension: 0.30,
             pointRadius: 3.5
-          }
+          },
+          ...townPopDatasets
         ]
       },
       options: {
@@ -160,7 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
             beginAtZero: true,
             title: {
               display: true,
-              text: "City & County Population"
+              text: "Population"
             },
             ticks: {
               callback: val => val.toLocaleString()
@@ -180,7 +221,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Signed-log transform so negative dips (-436/yr) plot below 0 on a log-spaced axis
+  // Signed-log transform so negative dips plot below 0 on a log-spaced axis
   const SYMLOG_SCALE = 10;
   function toSymlog(val) {
     return Math.sign(val) * Math.log10(1 + Math.abs(val) / SYMLOG_SCALE);
@@ -188,10 +229,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const SYMLOG_TICKS = [-1000, -100, 0, 100, 1000, 10000, 100000];
 
-  function buildGrowthSeries(field, asPercent = false) {
-    const validPoints = years
-      .filter(y => typeof popData[y][field] === "number" && popData[y][field] > 0)
-      .map(y => ({ year: y, val: popData[y][field] }));
+  function buildGrowthSeries(field, asPercent = false, sourceObj = popData, sourceYears = years) {
+    const validPoints = sourceYears
+      .filter(y => typeof sourceObj[y][field] === "number" && sourceObj[y][field] > 0)
+      .map(y => ({ year: y, val: sourceObj[y][field] }));
 
     const series = [];
     for (let i = 1; i < validPoints.length; i++) {
@@ -226,6 +267,17 @@ document.addEventListener("DOMContentLoaded", () => {
   if (relGrowthCanvas) {
     let showAsPercent = false;
 
+    const townGrowthDatasets = TOWNS.map(t => ({
+      label: `${t.name} (People / yr)`,
+      data: buildGrowthSeries(t.name, false, townData, townYears),
+      borderColor: t.color,
+      backgroundColor: t.color,
+      borderWidth: 1.75,
+      tension: 0.30,
+      spanGaps: false,
+      pointRadius: 2.5
+    }));
+
     const growthChart = new Chart(relGrowthCanvas.getContext("2d"), {
       type: "line",
       data: {
@@ -247,7 +299,8 @@ document.addEventListener("DOMContentLoaded", () => {
             tension: 0.30,
             spanGaps: true,
             pointRadius: 3.5
-          }
+          },
+          ...townGrowthDatasets
         ]
       },
       options: {
@@ -336,6 +389,12 @@ document.addEventListener("DOMContentLoaded", () => {
         growthChart.data.datasets[1].label = `Mecklenburg County (${unitLabel})`;
         growthChart.data.datasets[1].data = buildGrowthSeries("County", showAsPercent);
 
+        TOWNS.forEach((t, idx) => {
+          const ds = growthChart.data.datasets[2 + idx];
+          ds.label = `${t.name} (${unitLabel})`;
+          ds.data = buildGrowthSeries(t.name, showAsPercent, townData, townYears);
+        });
+
         const yScale = growthChart.options.scales.y;
         if (showAsPercent) {
           delete yScale.min;
@@ -369,9 +428,37 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Helper: town's percentage share of Mecklenburg County
+  function buildTownShareSeries(townName) {
+    return townYears.map(y => {
+      const part = townData[y][townName];
+      const parent = popData[y]?.County;
+      if (typeof part !== "number" || typeof parent !== "number" || parent === 0) {
+        return { x: y, y: null };
+      }
+      return {
+        x: y,
+        y: Number(((part / parent) * 100).toFixed(2)),
+        part,
+        parent
+      };
+    });
+  }
+
   // 3. Share of Parent Population Chart
   const shareCanvas = document.getElementById("sharePopulationChart");
   if (shareCanvas) {
+    const townShareDatasets = TOWNS.map(t => ({
+      label: `${t.name}'s Share of County (%)`,
+      data: buildTownShareSeries(t.name),
+      borderColor: t.color,
+      backgroundColor: t.color,
+      borderWidth: 1.75,
+      tension: 0.30,
+      spanGaps: false,
+      pointRadius: 2.5
+    }));
+
     const shareChart = new Chart(shareCanvas.getContext("2d"), {
       type: "line",
       data: {
@@ -403,7 +490,8 @@ document.addEventListener("DOMContentLoaded", () => {
             tension: 0.30,
             spanGaps: true,
             pointRadius: 3.5
-          }
+          },
+          ...townShareDatasets
         ]
       },
       options: {
