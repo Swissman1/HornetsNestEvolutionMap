@@ -8,6 +8,9 @@
 .chart-section h3 {
   margin: 0 0 0.4rem;
 }
+.chart-wrapper canvas {
+  touch-action: pan-y;
+}
 
 .chart-controls {
   margin-bottom: 0.75rem;

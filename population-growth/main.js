@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     : [];
 
   const TOWNS = [
-    { name: "Cornelius", color: "#8c564b" ,hidden: true},
+    { name: "Cornelius", color: "#8c564b", hidden: true },
     { name: "Davidson", color: "#6a5acd" },
     { name: "Huntersville", color: "#1f77b4" },
     { name: "Matthews", color: "#d97706" },
@@ -15,6 +15,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const citySeries = years.map(y => ({ x: y, y: popData[y].City }));
   const countySeries = years.map(y => ({ x: y, y: popData[y].County }));
+
+  const touchClearPlugin = {
+    id: "touchClear",
+    afterInit(chart) {
+      const clearTooltip = () => {
+        chart.setActiveElements([]);
+        chart.tooltip?.setActiveElements([], { x: 0, y: 0 });
+        chart.update("none");
+      };
+
+      chart.canvas.addEventListener("touchend", clearTooltip, { passive: true });
+      chart.canvas.addEventListener("touchcancel", clearTooltip, { passive: true });
+    }
+  };
 
   const MILESTONES = [
     { year: 1803, label: "Gold rush begins (1803)", color: "#5f6109" },
@@ -36,7 +50,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   ];
 
-  // Build reusable chartjs-plugin-annotation config (supports both point lines and period boxes)
   const ANNOTATION_CONFIG = {
     clip: false,
     annotations: Object.fromEntries(
@@ -109,7 +122,6 @@ document.addEventListener("DOMContentLoaded", () => {
     )
   };
 
-  // Helper: town population series
   function buildTownSeries(townName) {
     return townYears.map(y => {
       const val = townData[y][townName];
@@ -137,6 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const popChart = new Chart(popCanvas.getContext("2d"), {
       type: "line",
+      plugins: [touchClearPlugin],
       data: {
         datasets: [
           {
@@ -164,11 +177,12 @@ document.addEventListener("DOMContentLoaded", () => {
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        events: ["mousemove", "mouseout", "touchstart", "touchmove"],
         interaction: {
           mode: "index",
           intersect: false
         },
-        plugins: [touchClearPlugin,{
+        plugins: {
           annotation: ANNOTATION_CONFIG,
           tooltip: {
             callbacks: {
@@ -181,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
               }
             }
           }
-        }],
+        },
         scales: {
           x: {
             type: "linear",
@@ -282,6 +296,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const growthChart = new Chart(relGrowthCanvas.getContext("2d"), {
       type: "line",
+      plugins: [touchClearPlugin],
       data: {
         datasets: [
           {
@@ -308,11 +323,12 @@ document.addEventListener("DOMContentLoaded", () => {
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        events: ["mousemove", "mouseout", "touchstart", "touchmove"],
         interaction: {
           mode: "index",
           intersect: false
         },
-        plugins: [touchClearPlugin,{
+        plugins: {
           annotation: ANNOTATION_CONFIG,
           tooltip: {
             callbacks: {
@@ -335,7 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
               }
             }
           }
-        }],
+        },
         scales: {
           x: {
             type: "linear",
@@ -413,7 +429,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Helper: computes percentage share (part / parent * 100)
   function buildShareSeries(partField, parentField) {
     return years.map(y => {
       const part = popData[y][partField];
@@ -430,7 +445,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Helper: town's percentage share of Mecklenburg County
   function buildTownShareSeries(townName) {
     return townYears.map(y => {
       const part = townData[y][townName];
@@ -463,6 +477,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const shareChart = new Chart(shareCanvas.getContext("2d"), {
       type: "line",
+      plugins: [touchClearPlugin],
       data: {
         datasets: [
           {
@@ -499,11 +514,12 @@ document.addEventListener("DOMContentLoaded", () => {
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        events: ["mousemove", "mouseout", "touchstart", "touchmove"],
         interaction: {
           mode: "index",
           intersect: false
         },
-        plugins: [touchClearPlugin,{
+        plugins: {
           annotation: ANNOTATION_CONFIG,
           tooltip: {
             callbacks: {
@@ -515,7 +531,7 @@ document.addEventListener("DOMContentLoaded", () => {
               }
             }
           }
-        }],
+        },
         scales: {
           x: {
             type: "linear",
@@ -566,17 +582,3 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 });
-
-const touchClearPlugin = {
-    id: "touchClear",
-    afterInit(chart) {
-      const clearTooltip = () => {
-        chart.setActiveElements([]);
-        chart.tooltip?.setActiveElements([], { x: 0, y: 0 });
-        chart.update("none"); // Instant hide without re-animating lines
-      };
-
-      chart.canvas.addEventListener("touchend", clearTooltip, { passive: true });
-      chart.canvas.addEventListener("touchcancel", clearTooltip, { passive: true });
-    }
-  };
