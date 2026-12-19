@@ -140,7 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
       data: {
         datasets: [
           {
-            label: "Charlotte (City)",
+            label: "Charlotte",
             data: citySeries,
             borderColor: "#b4320a",
             backgroundColor: "#b4320a",
@@ -168,7 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
           mode: "index",
           intersect: false
         },
-        plugins: {
+        plugins: [touchClearPlugin,{
           annotation: ANNOTATION_CONFIG,
           tooltip: {
             callbacks: {
@@ -181,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
               }
             }
           }
-        },
+        }],
         scales: {
           x: {
             type: "linear",
@@ -312,7 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
           mode: "index",
           intersect: false
         },
-        plugins: {
+        plugins: [touchClearPlugin,{
           annotation: ANNOTATION_CONFIG,
           tooltip: {
             callbacks: {
@@ -335,7 +335,7 @@ document.addEventListener("DOMContentLoaded", () => {
               }
             }
           }
-        },
+        }],
         scales: {
           x: {
             type: "linear",
@@ -503,7 +503,7 @@ document.addEventListener("DOMContentLoaded", () => {
           mode: "index",
           intersect: false
         },
-        plugins: {
+        plugins: [touchClearPlugin,{
           annotation: ANNOTATION_CONFIG,
           tooltip: {
             callbacks: {
@@ -515,7 +515,7 @@ document.addEventListener("DOMContentLoaded", () => {
               }
             }
           }
-        },
+        }],
         scales: {
           x: {
             type: "linear",
@@ -566,3 +566,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 });
+
+const touchClearPlugin = {
+    id: "touchClear",
+    afterInit(chart) {
+      const clearTooltip = () => {
+        chart.setActiveElements([]);
+        chart.tooltip?.setActiveElements([], { x: 0, y: 0 });
+        chart.update("none"); // Instant hide without re-animating lines
+      };
+
+      chart.canvas.addEventListener("touchend", clearTooltip, { passive: true });
+      chart.canvas.addEventListener("touchcancel", clearTooltip, { passive: true });
+    }
+  };
