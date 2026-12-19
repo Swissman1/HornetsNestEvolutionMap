@@ -1,4 +1,4 @@
-
+/* 
         .ol-control > * {
             background-color: #f8f8f8!important;
             color: #444444!important;
@@ -28,8 +28,8 @@
         }
         .info{
           padding: 3%;
-        }
-        button {
+        } */
+        /* button {
   border: none;
   color: white;
   background-color: #5a4a3e;
@@ -40,9 +40,9 @@
   font-size: 11px;
   margin: 4px 2px;
   cursor: pointer;
-}
+} */
 
-#era-info{
+/* #era-info{
     padding: 10px
 }    
 .description {
@@ -56,11 +56,4 @@
     .pop-header{
         margin-top: 0.5%;
         font-size: clamp(12px,18px,25px);
-    }
-/* Responsive Adjustments */
-@media (max-width: 1080px) {
-    .description {
-        font-size: 10px;
-    }
-
-}
+    } */
