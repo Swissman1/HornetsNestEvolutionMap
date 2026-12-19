@@ -1,0 +1,4 @@
+
+img{
+    width: clamp(150px,45vw,1400px);
+}

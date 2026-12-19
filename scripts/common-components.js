@@ -20,6 +20,7 @@ class SiteHeader extends HTMLElement {
               <a href="${ROOT}Streetcar/index.html">Streetcars</a>
               <a href="${ROOT}trade-tyron/index.html">Trade and Tyron</a>
               <a href="${ROOT}thestory.html">The Story</a>
+              <a href="${ROOT}weird-wild-clt/index.html>Weird CLT</a>
             </div>
           </div>
           <a href="${ROOT}Sources.html" class="header-link">Sources</a>
