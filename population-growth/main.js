@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     : [];
 
   const TOWNS = [
-    { name: "Cornelius", color: "#8c564b" },
+    { name: "Cornelius", color: "#8c564b" ,hidden: true},
     { name: "Davidson", color: "#6a5acd" },
     { name: "Huntersville", color: "#1f77b4" },
     { name: "Matthews", color: "#d97706" },
@@ -22,15 +22,15 @@ document.addEventListener("DOMContentLoaded", () => {
     { year: 1856, label: "Railroad arrives", color: "#4a3f35" },
     {
       start: 1885,
-      end: 1930,
+      end: 1920,
       label: "Cotton Mill Boom",
-      color: "#3b3f3b",
-      bgColor: "rgba(59, 63, 59, 0.08)"
+      color: "#3b3b3f",
+      bgColor: "rgba(59, 63, 170, 0.08)"
     },
     {
-      start: 1920,
-      end: 1955,
-      label: "Refrigerated Rail / Dairy Era",
+      start: 1923,
+      end: 1963,
+      label: "Dairy Era",
       color: "#0f5f05",
       bgColor: "rgba(15, 95, 5, 0.07)"
     }
@@ -131,7 +131,8 @@ document.addEventListener("DOMContentLoaded", () => {
       borderWidth: 1.75,
       tension: 0.30,
       spanGaps: false,
-      pointRadius: 2.5
+      pointRadius: 2.5,
+      hidden: true
     }));
 
     const popChart = new Chart(popCanvas.getContext("2d"), {
@@ -275,7 +276,8 @@ document.addEventListener("DOMContentLoaded", () => {
       borderWidth: 1.75,
       tension: 0.30,
       spanGaps: false,
-      pointRadius: 2.5
+      pointRadius: 2.5,
+      hidden: true
     }));
 
     const growthChart = new Chart(relGrowthCanvas.getContext("2d"), {
