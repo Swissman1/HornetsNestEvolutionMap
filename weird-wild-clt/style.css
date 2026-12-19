@@ -2,3 +2,6 @@
 img{
     width: clamp(150px,45vw,1400px);
 }
+#sleigh{
+    width: clamp(15vw,400px,85vw);
+}
