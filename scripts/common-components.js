@@ -20,8 +20,8 @@ class SiteHeader extends HTMLElement {
               <a href="${ROOT}Streetcar/index.html">Streetcars</a>
               <a href="${ROOT}trade-tyron/index.html">Trade and Tyron</a>
               <a href="${ROOT}thestory.html">The Story</a>
-              <a href="${ROOT}weird-wild-clt/index.html>Weird CLT</a>
-              <a href="${ROOT}Sources.html" class="header-link">Sources</a>
+              <a href="${ROOT}weird-wild-clt/index.html">Weird CLT</a>
+              <a href="${ROOT}Sources.html">Sources</a>
             </div>
           </div>
         </nav>
@@ -124,6 +124,7 @@ class SiteBoiler extends HTMLElement{
     <link rel="stylesheet" href="${ROOT}resources/qgis2web.css">
     <link rel="stylesheet" href="${ROOT}css/zoom.css">
     <link rel="stylesheet" href="${ROOT}css/style.css" />
+    <link rel="icon" href="./images/HNEP Logo.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
