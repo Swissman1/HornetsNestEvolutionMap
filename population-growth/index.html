@@ -1,13 +1,10 @@
 <!doctype html>
 <html lang="en">
   <head>
-
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script src="../scripts/common-components.js"></script>
-    <link rel="icon" href="./images/HNEP Logo.png" type="image/png" />
     <site-boiler></site-boiler>
-    <link rel="stylesheet" href="style.css">
     <script async defer src="https://buttons.github.io/buttons.js"></script>
     <script type="application/ld+json">
       {
@@ -31,7 +28,14 @@
         <h2 class="title-header">Growth: Charlotte's Constant Force</h2>
       </div>
       <p>
-        There has never been a time since 1900 when Charlotte was not growing rapidly. It may feel new, but the record shows us otherwise! It was founded as a backcountry trading post, and courthouse, so that people wouldn't have to travel as far to register deeds, and remained a forgotten village until the railroads came in during the mid 19th century. Since then, we have seen the rise of the cotton industry, which needed people, then farming for trade became viable, and once refrigerated rail was common, dairy was a major industry in the county.
+        There has never been a time since 1900 when Charlotte was not growing
+        rapidly. It may feel new, but the record shows us otherwise! It was
+        founded as a backcountry trading post, and courthouse, so that people
+        wouldn't have to travel as far to register deeds, and remained a
+        forgotten village until the railroads came in during the mid 19th
+        century. Since then, we have seen the rise of the cotton industry, which
+        needed people, then farming for trade became viable, and once
+        refrigerated rail was common, dairy was a major industry in the county.
         The charts below show this, and other surprises!
       </p>
 
@@ -39,22 +43,28 @@
         <h3>Total Population Over Time</h3>
         <div class="chart-controls">
           <label>
-            <input type="checkbox" id="logScaleToggle"> Logarithmic Y scale (better shows growth rates)
+            <input type="checkbox" id="logScaleToggle" /> Logarithmic Y scale
+            (better shows growth rates)
           </label>
         </div>
         <div class="chart-wrapper">
           <canvas id="basePopulationChart"></canvas>
         </div>
       </section>
-  <p>
-        Charlotte wasn't formally counted by the US Census as a distinct town separately from the county, due to size, until 1850. It's incredible to realize how few people lived here before the 1890s. Something interesting to note is that for much of our history, the city limits remained a small part of the county.
+      <p>
+        Charlotte wasn't formally counted by the US Census as a distinct town
+        separately from the county, due to size, until 1850. It's incredible to
+        realize how few people lived here before the 1890s. Something
+        interesting to note is that for much of our history, the city limits
+        remained a small part of the county.
       </p>
 
       <section class="chart-section">
         <h3>Relative Growth Rate Over Time</h3>
         <div class="chart-controls">
           <label>
-            <input type="checkbox" id="growthPctToggle"> Show as Annualized % instead of People / yr (Log Scale)
+            <input type="checkbox" id="growthPctToggle" /> Show as Annualized %
+            instead of People / yr (Log Scale)
           </label>
         </div>
         <div class="chart-wrapper">
@@ -62,11 +72,12 @@
         </div>
       </section>
 
-<section class="chart-section">
+      <section class="chart-section">
         <h3>Share of Parent Population Over Time</h3>
         <div class="chart-controls">
           <label>
-            <input type="checkbox" id="shareZoomToggle"> Zoom in on State shares (hide City % of County)
+            <input type="checkbox" id="shareZoomToggle" /> Zoom in on State
+            shares (hide City % of County)
           </label>
         </div>
         <div class="chart-wrapper">
