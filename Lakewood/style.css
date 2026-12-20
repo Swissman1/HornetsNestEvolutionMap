@@ -31,6 +31,9 @@ h5{
   width: clamp(60px,20vw,250px);
   
 }
+#plane-ad{
+  width: clamp(150px,85vw,2500px);
+}
 .postcard-image{
     border: 1px solid var(--border-tan);
       width: clamp(50px, 75vw, 500px);
