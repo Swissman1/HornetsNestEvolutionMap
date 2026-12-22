@@ -136,8 +136,9 @@ figcaption{
 .header-link:hover {
   text-decoration: underline;
 }
-img{
 
+a>img{
+cursor: pointer ;
 }
 .dropdown {
   position: relative;
